@@ -93,7 +93,7 @@ interface ColorPageProps {
   onNavigate?: (page: string) => void;
 }
 
-const VIMEO_VIDEO_ID = '725932997';
+const VIMEO_VIDEO_ID = '718346512';
 
 const navItems = [
   { id: 'color', label: 'POWERGRADE' },
