@@ -208,7 +208,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            Lionnn Labs 16
+            Chromatic
           </motion.h1>
 
           <motion.p
@@ -310,7 +310,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
         <div className="relative aspect-video bg-black rounded-lg overflow-hidden">
           <div className="absolute inset-0 flex items-center justify-center">
             <h3 className="text-white text-4xl md:text-6xl font-bold text-center">
-              How To Use<br />Lionnn Labs 16
+              How To Use<br />Chromatic
             </h3>
           </div>
           <div className="absolute inset-0 flex items-center justify-center">
