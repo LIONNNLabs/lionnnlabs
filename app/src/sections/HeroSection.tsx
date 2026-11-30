@@ -1,6 +1,7 @@
 import { useLang, LanguageToggle } from '@/context/LanguageContext';
 import { useCart } from '@/context/CartContext';
 import { useEffect, useRef, useState } from 'react';
+import { portalThroughWord } from '@/lib/wordPortal';
 
 type PageId = 'sfx' | 'color';
 
@@ -132,10 +133,21 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
     s.lastInput = performance.now();
   };
 
-  const enter = (i: number) => {
+  const busy = useRef(false);
+  const enter = (i: number, el?: HTMLElement | null) => {
     const it = ITEMS[i];
-    if (it.soon) return;
-    if (it.page) onNavigate(it.page);
+    if (it.soon || busy.current) return;
+    if (it.page) {
+      const page = it.page;
+      // Efecto: la cámara entra por la palabra y detrás aparece la página
+      if (!el) {
+        let bestK = -1, bestD = Infinity;
+        wordRefs.current.forEach((w, k) => { const d = Math.abs(distance(k)); if (w && d < bestD) { bestD = d; bestK = k; } });
+        el = wordRefs.current[bestK];
+      }
+      if (el) { busy.current = true; portalThroughWord(el, () => onNavigate(page)); }
+      else onNavigate(page);
+    }
     else if (it.href) {
       if (it.newTab) window.open(it.href, '_blank', 'noopener');
       else window.location.href = it.href;
@@ -293,7 +305,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                 onClick={(e) => {
                   e.preventDefault();
                   if (st.current.moved) { st.current.moved = false; return; }
-                  if (Math.abs(distance(k)) < 0.5) enter(i);
+                  if (Math.abs(distance(k)) < 0.5) enter(i, e.currentTarget);
                   else bringToCenter(k);
                 }}
               >
