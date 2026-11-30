@@ -1,48 +1,45 @@
 /*
  * Transición "cámara que entra por la palabra".
- * Dibuja la home (fondo crema + forma azul) en un solo <canvas> con la
- * palabra recortada como ventana. Detrás ya está la página nueva.
- * Luego el canvas se agranda (solo transform, va por GPU) desde un punto
- * dentro de una letra, hasta que la ventana llena la pantalla.
+ * Un <svg> a pantalla completa reproduce la home (fondo crema + forma azul)
+ * con la palabra recortada como ventana; detrás ya está la página nueva.
+ * El zoom se hace dentro del SVG (vector), así las letras se mantienen
+ * nítidas a cualquier tamaño.
  */
 
 const CREAM = '#ECE8DF';
-type Stop = [number, string];
 
-function blob(ctx: CanvasRenderingContext2D, cx: number, cy: number, rx: number, ry: number, stops: Stop[]) {
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.scale(rx, ry);
-  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-  stops.forEach(([o, c]) => g.addColorStop(o, c));
-  ctx.fillStyle = g;
-  ctx.fillRect(-1, -1, 2, 2);
-  ctx.restore();
-}
+const SVGNS = 'http://www.w3.org/2000/svg';
+const el = (tag: string, attrs: Record<string, string | number>, parent?: Element) => {
+  const n = document.createElementNS(SVGNS, tag);
+  Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, String(v)));
+  parent?.appendChild(n);
+  return n;
+};
 
 // Mismos valores que .home-aura en index.css
-function drawAura(ctx: CanvasRenderingContext2D, w: number, h: number) {
-  ctx.fillStyle = CREAM;
-  ctx.fillRect(0, 0, w, h);
+function auraEllipses(w: number, h: number) {
   const mobile = w <= 768;
   const u = mobile ? w / 100 : Math.min(w, h) / 100;
   const L = (a: number, b: number) => (mobile ? b : a) * u;
   const x = w / 2;
-  blob(ctx, x, h * (mobile ? 0.68 : 0.70), L(40, 64), L(36, 42), [[0, 'rgba(130,155,220,.5)'], [1, 'rgba(130,155,220,0)']]);
-  blob(ctx, x, h * (mobile ? 0.36 : 0.34), L(46, 70), L(40, 46), [[0, 'rgba(160,178,225,.6)'], [1, 'rgba(160,178,225,0)']]);
-  blob(ctx, x, h * (mobile ? 0.61 : 0.62), L(25, 42), L(23, 29), [[0, 'rgba(20,34,115,.95)'], [0.4, 'rgba(36,60,150,.6)'], [1, 'rgba(60,90,180,0)']]);
-  blob(ctx, x, h * (mobile ? 0.43 : 0.42), L(26, 44), L(24, 30), [[0, 'rgba(18,30,105,.95)'], [0.4, 'rgba(30,50,140,.6)'], [1, 'rgba(60,90,180,0)']]);
-  blob(ctx, x, h * 0.52, L(10, 18), L(5, 9), [[0, 'rgba(10,10,24,.95)'], [1, 'rgba(10,10,24,0)']]);
+  return [
+    { cx: x, cy: h * (mobile ? 0.68 : 0.70), rx: L(40, 64), ry: L(36, 42), stops: [[0, '130,155,220', 0.5], [1, '130,155,220', 0]] },
+    { cx: x, cy: h * (mobile ? 0.36 : 0.34), rx: L(46, 70), ry: L(40, 46), stops: [[0, '160,178,225', 0.6], [1, '160,178,225', 0]] },
+    { cx: x, cy: h * (mobile ? 0.61 : 0.62), rx: L(25, 42), ry: L(23, 29), stops: [[0, '20,34,115', 0.95], [0.4, '36,60,150', 0.6], [1, '60,90,180', 0]] },
+    { cx: x, cy: h * (mobile ? 0.43 : 0.42), rx: L(26, 44), ry: L(24, 30), stops: [[0, '18,30,105', 0.95], [0.4, '30,50,140', 0.6], [1, '60,90,180', 0]] },
+    { cx: x, cy: h * 0.52, rx: L(10, 18), ry: L(5, 9), stops: [[0, '10,10,24', 0.95], [1, '10,10,24', 0]] },
+  ] as { cx: number; cy: number; rx: number; ry: number; stops: [number, string, number][] }[];
 }
 
-export function portalThroughWord(wordEl: HTMLElement, swap: () => void, duration = 1100) {
+const easeInOut = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
+
+export function portalThroughWord(wordEl: HTMLElement, swap: () => void, duration = 2400) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const textNode = Array.from(wordEl.childNodes).find((n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim());
   if (reduce || !textNode) { swap(); return; }
 
   const w = window.innerWidth;
   const h = window.innerHeight;
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   const cs = getComputedStyle(wordEl);
   const fontSize = parseFloat(cs.fontSize);
   const font = `${cs.fontWeight} ${fontSize}px ${cs.fontFamily}`;
@@ -52,40 +49,21 @@ export function portalThroughWord(wordEl: HTMLElement, swap: () => void, duratio
   range.selectNodeContents(textNode);
   const r = range.getBoundingClientRect();
 
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.round(w * dpr);
-  canvas.height = Math.round(h * dpr);
-  Object.assign(canvas.style, {
-    position: 'fixed', inset: '0', width: `${w}px`, height: `${h}px`, zIndex: '9999',
-    pointerEvents: 'none', willChange: 'transform, opacity',
-  } as CSSStyleDeclaration);
-  const ctx = canvas.getContext('2d');
-  if (!ctx) { swap(); return; }
-  ctx.scale(dpr, dpr);
-  drawAura(ctx, w, h);
-
-  // Recortar la palabra (ventana)
-  ctx.font = font;
-  try { (ctx as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = cs.letterSpacing; } catch { /* opcional */ }
-  ctx.textBaseline = 'alphabetic';
-  const m = ctx.measureText(text);
-  const asc = m.fontBoundingBoxAscent ?? fontSize * 0.8;
-  const desc = m.fontBoundingBoxDescent ?? fontSize * 0.2;
-  const baseline = r.top + (r.height - (asc + desc)) / 2 + asc;
-  ctx.globalCompositeOperation = 'destination-out';
-  ctx.fillStyle = '#000';
-  ctx.fillText(text, r.left, baseline);
-  ctx.globalCompositeOperation = 'source-over';
-
-  // Punto dentro de una letra (zona gruesa) más cercano al centro de la palabra
+  // Línea base del texto
   const probe = document.createElement('canvas');
   const pw = Math.ceil(r.width) + 4, ph = Math.ceil(r.height) + 4;
   probe.width = pw; probe.height = ph;
   const pc = probe.getContext('2d', { willReadFrequently: true });
+  let baseline = r.top + r.height * 0.78;
   let ox = r.left + r.width / 2, oy = r.top + r.height / 2;
   if (pc) {
     pc.font = font;
     try { (pc as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = cs.letterSpacing; } catch { /* opcional */ }
+    const m = pc.measureText(text);
+    const asc = m.fontBoundingBoxAscent ?? fontSize * 0.8;
+    const desc = m.fontBoundingBoxDescent ?? fontSize * 0.2;
+    baseline = r.top + (r.height - (asc + desc)) / 2 + asc;
+    // Punto dentro de una letra (zona gruesa) más cercano al centro de la palabra
     pc.fillText(text, 2, baseline - r.top + 2);
     const data = pc.getImageData(0, 0, pw, ph).data;
     const filled = (px: number, py: number) => px >= 0 && py >= 0 && px < pw && py < ph && data[(py * pw + px) * 4 + 3] > 200;
@@ -102,20 +80,45 @@ export function portalThroughWord(wordEl: HTMLElement, swap: () => void, duratio
     }
   }
 
-  canvas.style.transformOrigin = `${ox}px ${oy}px`;
-  canvas.style.transform = 'scale(1)';
-  document.body.appendChild(canvas);
+  // SVG: home con la palabra como ventana
+  const svg = el('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}` });
+  Object.assign((svg as SVGSVGElement).style, { position: 'fixed', inset: '0', zIndex: '9999', pointerEvents: 'none' });
+  const defs = el('defs', {}, svg);
+  const BIG = 1e6;
+  const mask = el('mask', { id: 'lnl-portal-mask', maskUnits: 'userSpaceOnUse', x: -BIG, y: -BIG, width: 2 * BIG, height: 2 * BIG }, defs);
+  el('rect', { x: -BIG, y: -BIG, width: 2 * BIG, height: 2 * BIG, fill: '#fff' }, mask);
+  const label = el('text', {
+    x: r.left, y: baseline, fill: '#000',
+    'font-family': cs.fontFamily, 'font-weight': cs.fontWeight, 'font-size': fontSize,
+    'letter-spacing': cs.letterSpacing === 'normal' ? 0 : cs.letterSpacing,
+  }, mask);
+  label.textContent = text;
 
-  // La página nueva aparece detrás de la ventana
-  swap();
-
-  const scale = Math.max(w, h) / Math.max(4, fontSize * 0.08) * 2;
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      canvas.style.transition = `transform ${duration}ms cubic-bezier(.75,0,.2,1), opacity 250ms ease ${duration - 250}ms`;
-      canvas.style.transform = `scale(${scale})`;
-      canvas.style.opacity = '0';
-    });
+  const cam = el('g', {}, svg);
+  const scene = el('g', { mask: 'url(#lnl-portal-mask)' }, cam);
+  el('rect', { x: -BIG, y: -BIG, width: 2 * BIG, height: 2 * BIG, fill: CREAM }, scene);
+  auraEllipses(w, h).forEach((e, i) => {
+    const id = `lnl-aura-${i}`;
+    const g = el('radialGradient', { id }, defs);
+    e.stops.forEach(([o, c, a]) => el('stop', { offset: o, 'stop-color': `rgb(${c})`, 'stop-opacity': a }, g));
+    el('ellipse', { cx: e.cx, cy: e.cy, rx: e.rx, ry: e.ry, fill: `url(#${id})` }, scene);
   });
-  window.setTimeout(() => canvas.remove(), duration + 100);
+
+  document.body.appendChild(svg);
+  swap(); // la página nueva aparece detrás de la ventana
+
+  // Zoom exponencial: velocidad que se siente constante, empieza y termina suave
+  // Escala justa para que el trazo de la letra cubra la pantalla al final
+  const maxScale = (Math.hypot(w, h) * 1.6) / Math.max(3, fontSize * 0.1);
+  const lnMax = Math.log(maxScale);
+  const t0 = performance.now();
+  const frame = (now: number) => {
+    const t = Math.min(1, (now - t0) / duration);
+    const s = Math.exp(lnMax * easeInOut(t));
+    cam.setAttribute('transform', `translate(${ox} ${oy}) scale(${s}) translate(${-ox} ${-oy})`);
+    (svg as SVGSVGElement).style.opacity = t > 0.9 ? String(1 - (t - 0.9) / 0.1) : '1';
+    if (t < 1) requestAnimationFrame(frame);
+    else svg.remove();
+  };
+  requestAnimationFrame(frame);
 }
