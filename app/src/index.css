@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Permanent+Marker&family=Gloock&family=Raleway:wght@300;400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Permanent+Marker&family=Gloock&family=Raleway:wght@300;400;500;600;700&family=Anton&display=swap');
 
 @font-face {
   font-family: 'Bagind';
@@ -312,3 +312,10 @@ html {
 .letter-spacing-hover:hover {
   letter-spacing: 0.25em;
 }
+
+/* ---------- HOME "Créditos de película" ---------- */
+.font-credits { font-family: 'Anton', 'Oswald', Impact, sans-serif; }
+.home-flash { opacity: 0; mix-blend-mode: screen; }
+.home-flash.go { animation: home-flash var(--flash-ms, 500ms) cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes home-flash { 0% { opacity: 0 } 12% { opacity: .85 } 100% { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .home-flash.go { animation-duration: 1ms; } }
