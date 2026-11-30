@@ -132,7 +132,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
 
         {/* TRANSPARENT FLOATING NAVIGATION */}
         <motion.nav
-          className="absolute top-0 left-0 right-0 z-30 flex items-center justify-center gap-12 py-8"
+          className="absolute top-16 lg:top-0 left-0 right-0 z-30 flex items-center justify-center gap-6 lg:gap-12 py-4 lg:py-8"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
@@ -140,20 +140,20 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
           {navItems.map((item, index) => (
             <div key={item.id} className="flex items-center">
               {item.id === 'sfx' ? (
-                <span className="relative text-white/30 tracking-[0.25em] text-sm font-light uppercase cursor-not-allowed select-none">
+                <span className="relative text-white/30 tracking-[0.2em] md:tracking-[0.25em] text-xs md:text-sm font-light uppercase cursor-not-allowed select-none whitespace-nowrap">
                   {item.label}
                 </span>
               ) : (
                 <button
                   onClick={() => onNavigate?.(item.id)}
-                  className="group relative text-white/80 hover:text-white transition-all duration-500 tracking-[0.25em] text-sm font-light uppercase"
+                  className="group relative text-white/80 hover:text-white transition-all duration-500 tracking-[0.2em] md:tracking-[0.25em] text-xs md:text-sm font-light uppercase whitespace-nowrap"
                 >
                   {item.label}
                   <span className="absolute inset-0 -m-3 bg-white/0 rounded-full blur-lg transition-all duration-500 group-hover:bg-white/10" />
                 </button>
               )}
               {index < navItems.length - 1 && (
-                <span className="text-white/40 select-none ml-12">•</span>
+                <span className="text-white/40 select-none ml-6 lg:ml-12">•</span>
               )}
             </div>
           ))}
@@ -161,7 +161,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
 
         {/* Right Actions - Cart & Login */}
         <motion.div
-          className="absolute top-0 right-0 z-30 flex items-center gap-6 py-6 px-8"
+          className="absolute top-0 right-0 z-30 flex items-center gap-4 md:gap-6 py-6 px-5 md:px-8"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
@@ -186,7 +186,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
 
         {/* Logo - Top Left */}
         <motion.div
-          className="absolute top-0 left-0 z-30 py-6 px-8"
+          className="absolute top-0 left-0 z-30 py-6 px-5 md:px-8"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
@@ -310,14 +310,13 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
       {/* Tutorial Video Section */}
       <section className="py-16 px-4 max-w-4xl mx-auto">
         <div className="relative aspect-video bg-black rounded-lg overflow-hidden">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <h3 className="text-white text-4xl md:text-6xl font-bold text-center">
-              How To Use<br />Chromatic
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 md:gap-8 px-4">
+            <h3 className="text-white text-center leading-tight">
+              <span className="font-raleway font-light uppercase tracking-[0.2em] text-sm md:text-lg block mb-1 md:mb-2">How To Use</span>
+              <span className="font-chromatic text-[#F2CF45] uppercase text-4xl md:text-7xl block">Chromatic</span>
             </h3>
-          </div>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <button className="w-20 h-20 bg-white/90 rounded-full flex items-center justify-center hover:bg-white transition-colors">
-              <Play className="w-8 h-8 text-black ml-1" />
+            <button className="w-14 h-14 md:w-20 md:h-20 bg-white/90 rounded-full flex items-center justify-center hover:bg-white transition-colors" aria-label="Play tutorial">
+              <Play className="w-6 h-6 md:w-8 md:h-8 text-black ml-1" />
             </button>
           </div>
         </div>

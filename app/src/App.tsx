@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CartProvider } from '@/context/CartContext';
+import { CartProvider, useCart } from '@/context/CartContext';
 import { Footer } from '@/components/Footer';
 import { CartSidebar } from '@/components/CartSidebar';
 import { HeroSection } from '@/sections/HeroSection';
@@ -12,6 +12,7 @@ type Page = 'home' | 'sfx' | 'color' | 'checkout';
 
 function AppContent() {
   const [currentPage, setCurrentPage] = useState<Page>('home');
+  const { setIsCartOpen } = useCart();
 
   const handleNavigate = (page: string) => {
     setCurrentPage(page as Page);
@@ -41,10 +42,10 @@ function AppContent() {
       </main>
 
       {/* Footer - Only show on non-checkout pages */}
-      {currentPage !== 'checkout' && <Footer />}
+      {currentPage !== 'checkout' && <Footer fixed={currentPage === 'home'} />}
 
       {/* Cart Sidebar */}
-      <CartSidebar onCheckout={() => handleNavigate('checkout')} />
+      <CartSidebar onCheckout={() => { setIsCartOpen(false); handleNavigate('checkout'); }} />
     </div>
   );
 }
