@@ -225,7 +225,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
               const productsSection = document.getElementById('color-products');
               productsSection?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="font-raleway font-bold bg-black text-white text-base md:text-[1.55rem] px-6 md:px-[2.2rem] py-2.5 md:py-[0.95rem] rounded-full mt-10 md:mt-[4.25rem] hover:bg-[#F22206] transition-colors"
+            className="font-raleway font-bold bg-black text-white text-base md:text-[1.55rem] px-6 md:px-[2.2rem] py-2.5 md:py-[0.95rem] rounded-full mt-10 md:mt-[4.25rem] hover:bg-[#F2CF45] hover:text-black transition-colors"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
