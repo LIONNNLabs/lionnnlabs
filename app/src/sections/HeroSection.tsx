@@ -9,141 +9,165 @@ interface HeroSectionProps {
 }
 
 /*
- * HOME "Créditos de película"
- * Fondo negro, menú en letras enormes. Al pasar el mouse (o tocar en el celular)
- * se oscurecen las otras opciones y aparece un fotograma con un destello rojo.
+ * HOME: menú giratorio tipo tambor.
+ * Una flecha fija a la izquierda; las palabras giran en un cilindro vertical.
+ * La del centro se ve nítida, las demás desenfocadas.
+ * Gira sola, se mueve al pasar el mouse sobre una palabra, con la rueda,
+ * las flechas del teclado o deslizando en el celular.
  *
- * Para poner tus fotogramas: guarda los WebP en app/public/images/home/
- * y escribe la ruta en `img`, por ejemplo '/images/home/powergrade.webp'.
- * Mientras `img` esté vacío se ve un relleno gris.
+ * Fotogramas: guarda los WebP en app/public/images/home/ y pon la ruta en `img`
+ * (ej. '/images/home/powergrade.webp'). Vacío = relleno gris.
  */
-const navItems: {
-  id: PageId;
+type Item = {
+  key: string;
   label: string;
-  role: string;
-  roleEs: string;
+  labelEs?: string;
   img: string;
   placeholder: string;
-}[] = [
-  {
-    id: 'color',
-    label: 'POWERGRADE',
-    role: 'Color grading',
-    roleEs: 'Etalonaje',
-    img: '',
-    placeholder: 'radial-gradient(120% 90% at 30% 40%,#4a4846 0%,#262524 55%,#0d0d0d 100%)',
-  },
-  {
-    id: 'sfx',
-    label: 'SFX',
-    role: 'Sound design',
-    roleEs: 'Diseño sonoro',
-    img: '',
-    placeholder: 'radial-gradient(110% 80% at 70% 35%,#55524f 0%,#2a2928 50%,#0c0c0c 100%)',
-  },
+  page?: PageId;
+  href?: string;
+  newTab?: boolean;
+  soon?: boolean;
+};
+
+const ITEMS: Item[] = [
+  { key: 'color', label: 'Powergrade', page: 'color', img: '',
+    placeholder: 'radial-gradient(120% 90% at 70% 40%,#4a4846,#1b1a19 60%,#080808)' },
+  { key: 'sfx', label: 'Sound FX', page: 'sfx', soon: true, img: '',
+    placeholder: 'radial-gradient(110% 80% at 65% 35%,#55524f,#1f1e1d 55%,#080808)' },
+  { key: 'reel', label: 'Reel Director', href: '/reel/', newTab: true, img: '',
+    placeholder: 'linear-gradient(160deg,#403e3c,#161515 60%,#080808)' },
+  { key: 'contact', label: 'Contact', labelEs: 'Contacto', href: 'mailto:lionnnlabs@gmail.com', img: '',
+    placeholder: 'radial-gradient(90% 120% at 60% 80%,#4d4b48,#1c1b1a 55%,#080808)' },
 ];
 
-// Secciones aún no lanzadas
-const COMING_SOON: PageId[] = ['sfx'];
+// Ajustes (los de la maqueta)
+const BLUR_PX = 6;          // desenfoque de las palabras que no están al centro
+const AUTO_SECONDS = 2.4;   // giro automático (0 = apagado)
+const FRAME_OPACITY = 0.4;  // brillo del fotograma de fondo
+const STEP = 0.42;          // separación entre palabras (radianes)
+const COPIES = 3;           // vueltas repetidas para que el tambor nunca se vacíe
 
-// Ajustes aprobados en la maqueta
-const MENU_SIZE = 'clamp(3.4rem, 11vw, 9rem)';
-const FLASH_MS = 500;
-const FRAME_OPACITY = 0.55;
-
-const BONE = '#ECE6DA';
+const BONE = '#F2EEE6';
 const ASH = '#7D7872';
+
+const mod = (a: number, n: number) => ((a % n) + n) % n;
 
 export function HeroSection({ onNavigate }: HeroSectionProps) {
   const { totalItems, setIsCartOpen } = useCart();
   const { tr } = useLang();
-  const [active, setActive] = useState<PageId | null>(null);
-  const [loaded, setLoaded] = useState<Partial<Record<PageId, boolean>>>({});
-  const touchRef = useRef(false);
-  const flashRef = useRef<HTMLDivElement>(null);
+  const N = ITEMS.length;
+  const TOTAL = N * COPIES;
 
+  const [active, setActive] = useState(0);
+  const [loaded, setLoaded] = useState<Record<number, boolean>>({});
+  const wordRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const sizeRef = useRef<HTMLSpanElement>(null);
+  const st = useRef({ pos: 0, target: 0, lastInput: 0, hovering: false, dragY: null as number | null, dragPos: 0, moved: false, acc: 0 });
+
+  // Carga perezosa del fotograma
   useEffect(() => {
-    touchRef.current = window.matchMedia('(hover: none)').matches;
-    const onPointer = (e: PointerEvent) => { touchRef.current = e.pointerType === 'touch'; };
-    const onTouch = () => { touchRef.current = true; };
-    window.addEventListener('pointerdown', onPointer, true);
-    window.addEventListener('touchstart', onTouch, { capture: true, passive: true });
-    return () => {
-      window.removeEventListener('pointerdown', onPointer, true);
-      window.removeEventListener('touchstart', onTouch, true);
-    };
-  }, []);
-
-  // Carga perezosa: cada imagen se pide solo la primera vez que hace falta.
-  const load = (id: PageId) => {
-    const item = navItems.find((i) => i.id === id);
-    if (!item?.img || loaded[id]) return;
+    const it = ITEMS[active];
+    if (!it.img || loaded[active]) return;
     const img = new Image();
     img.decoding = 'async';
-    img.onload = () => setLoaded((l) => ({ ...l, [id]: true }));
-    img.src = item.img;
+    img.onload = () => setLoaded((l) => ({ ...l, [active]: true }));
+    img.src = it.img;
+  }, [active, loaded]);
+
+  // Animación del tambor
+  useEffect(() => {
+    const s = st.current;
+    s.lastInput = performance.now();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0;
+    let lastActive = -1;
+    const tick = () => {
+      s.pos += (s.target - s.pos) * 0.12;
+      if (Math.abs(s.target - s.pos) < 0.0005) s.pos = s.target;
+      const size = sizeRef.current ? parseFloat(getComputedStyle(sizeRef.current).fontSize) : 80;
+      const R = size * 2.3;
+      const half = size * 0.75;
+      wordRefs.current.forEach((el, k) => {
+        if (!el) return;
+        let d = k - s.pos;
+        d = mod(d + TOTAL / 2, TOTAL) - TOTAL / 2;
+        const ang = d * STEP;
+        if (Math.abs(ang) > Math.PI / 2 + 0.2) { el.style.visibility = 'hidden'; return; }
+        el.style.visibility = 'visible';
+        const y = Math.sin(ang) * R;
+        const z = (Math.cos(ang) - 1) * R;
+        const ad = Math.abs(d);
+        el.style.transform = `translate3d(0,${y - half}px,${z}px) rotateX(${-ang}rad) skewY(${d * -1.2}deg)`;
+        el.style.opacity = Math.max(0, 1 - ad * 0.34).toFixed(3);
+        el.style.filter = ad < 0.15 ? 'none' : `blur(${(Math.min(ad, 3) * BLUR_PX * 0.75).toFixed(2)}px)`;
+        el.style.color = ad < 0.5 ? BONE : 'rgba(242,238,230,.7)';
+      });
+      const idx = mod(Math.round(s.pos), N);
+      if (idx !== lastActive) { lastActive = idx; setActive(idx); }
+      const idle = performance.now() - s.lastInput > AUTO_SECONDS * 1000 + 1500;
+      if (!reduce && AUTO_SECONDS > 0 && !s.hovering && s.dragY === null && idle && Math.abs(s.target - s.pos) < 0.01) {
+        s.target += 1;
+        s.lastInput = performance.now() - 1500;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [N, TOTAL]);
+
+  const distance = (k: number) => {
+    const d = k - st.current.pos;
+    return mod(d + TOTAL / 2, TOTAL) - TOTAL / 2;
+  };
+  const bringToCenter = (k: number) => {
+    const s = st.current;
+    s.target = Math.round(s.pos + distance(k));
+    s.lastInput = performance.now();
+  };
+  const nudge = (n: number) => {
+    const s = st.current;
+    s.target = Math.round(s.target) + n;
+    s.lastInput = performance.now();
   };
 
-  const show = (id: PageId) => {
-    if (active === id) return;
-    setActive(id);
-    load(id);
-    const f = flashRef.current;
-    if (f) {
-      f.classList.remove('go');
-      void f.offsetWidth;
-      f.classList.add('go');
+  const enter = (i: number) => {
+    const it = ITEMS[i];
+    if (it.soon) return;
+    if (it.page) onNavigate(it.page);
+    else if (it.href) {
+      if (it.newTab) window.open(it.href, '_blank', 'noopener');
+      else window.location.href = it.href;
     }
-  };
-
-  const go = (id: PageId) => {
-    if (!COMING_SOON.includes(id)) onNavigate(id);
-  };
-
-  const onClick = (id: PageId) => {
-    // Celular: primer toque muestra el fotograma, segundo toque entra.
-    if (touchRef.current && active !== id) {
-      show(id);
-      return;
-    }
-    go(id);
   };
 
   return (
     <section
-      className="relative w-screen h-screen overflow-hidden bg-[#080808]"
-      style={{ color: BONE, ['--flash-ms' as string]: `${FLASH_MS}ms` }}
-      onClick={(e) => {
-        if (touchRef.current && !(e.target as HTMLElement).closest('[data-credit]')) setActive(null);
-      }}
+      className="relative w-screen h-screen overflow-hidden bg-[#050505] select-none"
+      style={{ color: BONE }}
     >
-      {/* FOTOGRAMAS + DESTELLO */}
+      {/* FOTOGRAMAS */}
       <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
-        {navItems.map((item) => (
+        {ITEMS.map((item, i) => (
           <div
-            key={item.id}
+            key={item.key}
             className="absolute inset-0 bg-cover bg-center"
             style={{
-              backgroundImage: item.img && loaded[item.id] ? `url("${item.img}")` : item.placeholder,
-              opacity: active === item.id ? FRAME_OPACITY : 0,
-              transition: 'opacity .45s ease',
+              backgroundImage: item.img && loaded[i] ? `url("${item.img}")` : item.placeholder,
+              opacity: active === i ? FRAME_OPACITY : 0,
+              transition: 'opacity .5s ease',
             }}
           />
         ))}
         <div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,.85) 100%)' }}
+          style={{ background: 'radial-gradient(ellipse at 35% 50%, transparent 30%, rgba(0,0,0,.9) 100%)' }}
         />
-        <div ref={flashRef} className="home-flash absolute inset-0 bg-[#F22206]" />
       </div>
 
       {/* BARRA SUPERIOR */}
       <div className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between gap-4 py-5 px-5 md:px-8 font-raleway">
-        <img
-          src="/logo.png"
-          alt="LIONNN LABS"
-          className="h-5 md:h-7 w-auto object-contain brightness-0 invert opacity-90"
-        />
+        <img src="/logo.png" alt="LIONNN LABS" className="h-5 md:h-7 w-auto object-contain brightness-0 invert opacity-90" />
         <div className="flex items-center gap-4 md:gap-6 text-[11px] font-medium tracking-[0.2em] uppercase">
           <LanguageToggle />
           <button
@@ -163,49 +187,122 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* MENÚ TIPO CRÉDITOS */}
-      <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-4">
-        <nav
-          className="flex flex-col items-center text-center"
-          style={{ gap: 'clamp(.6rem, 2.2vh, 1.6rem)' }}
-          onMouseLeave={() => { if (!touchRef.current) setActive(null); }}
+      {/* TAMBOR */}
+      <div
+        className="absolute inset-0 z-20 outline-none"
+        style={{ perspective: '1400px', touchAction: 'none' }}
+        tabIndex={0}
+        role="listbox"
+        aria-label={tr('Main menu', 'Menú principal')}
+        onWheel={(e) => {
+          const s = st.current;
+          s.acc += e.deltaY;
+          if (Math.abs(s.acc) > 40) { nudge(Math.sign(s.acc)); s.acc = 0; }
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown') { nudge(1); e.preventDefault(); }
+          else if (e.key === 'ArrowUp') { nudge(-1); e.preventDefault(); }
+          else if (e.key === 'Enter') { enter(active); e.preventDefault(); }
+        }}
+        onPointerDown={(e) => {
+          const s = st.current;
+          if (e.pointerType === 'mouse') return;
+          s.dragY = e.clientY; s.dragPos = s.target; s.moved = false; s.lastInput = performance.now();
+        }}
+        onPointerMove={(e) => {
+          const s = st.current;
+          if (s.dragY === null) return;
+          const dy = e.clientY - s.dragY;
+          if (Math.abs(dy) > 6) s.moved = true;
+          const size = sizeRef.current ? parseFloat(getComputedStyle(sizeRef.current).fontSize) : 80;
+          s.target = s.dragPos - dy / size;
+          s.lastInput = performance.now();
+        }}
+        onPointerUp={() => {
+          const s = st.current;
+          if (s.dragY === null) return;
+          s.dragY = null;
+          s.target = Math.round(s.target);
+        }}
+        onPointerCancel={() => { st.current.dragY = null; st.current.target = Math.round(st.current.target); }}
+      >
+        {/* Flecha fija */}
+        <svg
+          className="absolute z-10 top-1/2 -translate-y-1/2 pointer-events-none left-4 md:left-[max(1rem,calc(14vw-4.4rem))]"
+          style={{ width: 'calc(var(--wheel-size) * .62)', height: 'calc(var(--wheel-size) * .62)' }}
+          viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round"
+          aria-hidden="true"
         >
-          {navItems.map((item) => {
-            const soon = COMING_SOON.includes(item.id);
-            const dimmed = active !== null && active !== item.id;
+          <path d="M6 24h34M28 11l13 13-13 13" />
+        </svg>
+
+        {/* Medidor del tamaño de letra */}
+        <span ref={sizeRef} className="font-wheel absolute invisible" style={{ fontSize: 'var(--wheel-size)' }} aria-hidden="true">x</span>
+
+        <div
+          className="absolute top-1/2 h-0 left-16 right-4 md:left-[clamp(56px,14vw,240px)]"
+          style={{ transformStyle: 'preserve-3d' }}
+          onMouseEnter={() => { st.current.hovering = true; }}
+          onMouseLeave={() => { st.current.hovering = false; st.current.lastInput = performance.now(); }}
+        >
+          {Array.from({ length: TOTAL }, (_, k) => {
+            const i = k % N;
+            const it = ITEMS[i];
             return (
-              <button
-                key={item.id}
-                data-credit
-                onMouseEnter={() => { if (!touchRef.current) show(item.id); }}
-                onFocus={() => { if (!touchRef.current) show(item.id); }}
-                onClick={() => onClick(item.id)}
-                aria-disabled={soon}
-                className={`min-w-0 min-h-0 flex flex-col items-center gap-1.5 outline-none focus-visible:underline underline-offset-8 ${soon ? 'cursor-default' : 'cursor-pointer'}`}
-                style={{ opacity: dimmed ? 0.14 : 1, transition: 'opacity .35s ease', WebkitTapHighlightColor: 'transparent' }}
+              <a
+                key={k}
+                ref={(el) => { wordRefs.current[k] = el; }}
+                href={it.href || `#${it.key}`}
+                target={it.newTab ? '_blank' : undefined}
+                rel={it.newTab ? 'noopener noreferrer' : undefined}
+                role="option"
+                aria-selected={active === i}
+                tabIndex={-1}
+                className="font-wheel absolute left-0 top-0 whitespace-nowrap font-bold leading-none tracking-[-0.02em] no-underline cursor-pointer"
+                style={{
+                  fontSize: 'var(--wheel-size)',
+                  padding: '.25em .4em',
+                  marginLeft: '-.4em',
+                  transformOrigin: '.4em 50%',
+                  willChange: 'transform, opacity, filter',
+                  WebkitTapHighlightColor: 'transparent',
+                }}
+                onMouseMove={() => {
+                  // Al pasar el mouse, la palabra se mueve al centro
+                  const s = st.current;
+                  if (Math.abs(s.target - s.pos) > 0.05) return;
+                  if (Math.abs(distance(k)) >= 0.5) bringToCenter(k);
+                  else s.lastInput = performance.now();
+                }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (st.current.moved) { st.current.moved = false; return; }
+                  if (Math.abs(distance(k)) < 0.5) enter(i);
+                  else bringToCenter(k);
+                }}
               >
-                <span className="font-raleway font-medium text-[10.5px] tracking-[0.32em] uppercase" style={{ color: ASH }}>
-                  {tr(item.role, item.roleEs)}
-                </span>
-                <span className="font-credits uppercase leading-[0.88] tracking-[0.01em]" style={{ fontSize: MENU_SIZE }}>
-                  {item.label}
-                </span>
-                {soon && (
-                  <span className="font-raleway font-medium text-[10px] tracking-[0.28em] uppercase" style={{ color: ASH }}>
+                {it.labelEs ? tr(it.label, it.labelEs) : it.label}
+                {it.soon && (
+                  <span
+                    className="font-raleway font-medium uppercase align-middle ml-[0.9em]"
+                    style={{ fontSize: '.14em', letterSpacing: '.28em', color: ASH }}
+                  >
                     {tr('Coming soon', 'Próximamente')}
                   </span>
                 )}
-              </button>
+              </a>
             );
           })}
-        </nav>
-        <p
-          className="md:hidden mt-8 font-raleway text-[10.5px] tracking-[0.18em] uppercase"
-          style={{ color: ASH }}
-        >
-          {tr('Tap to preview · tap again to enter', 'Toca para ver · toca otra vez para entrar')}
-        </p>
+        </div>
       </div>
+
+      <p
+        className="absolute z-30 left-4 right-4 text-center bottom-[8.5rem] md:bottom-16 font-raleway text-[10.5px] tracking-[0.18em] uppercase pointer-events-none"
+        style={{ color: ASH }}
+      >
+        <span className="hidden md:inline">{tr('Scroll or hover to turn · click to enter', 'Gira con la rueda o el mouse · clic para entrar')}</span>
+        <span className="md:hidden">{tr('Swipe to turn · tap the centre to enter', 'Desliza para girar · toca el del centro para entrar')}</span>
+      </p>
     </section>
   );
 }

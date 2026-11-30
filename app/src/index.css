@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Permanent+Marker&family=Gloock&family=Raleway:wght@300;400;500;600;700&family=Anton&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Permanent+Marker&family=Gloock&family=Raleway:wght@300;400;500;600;700&family=Anton&family=Outfit:wght@600;700&display=swap');
 
 @font-face {
   font-family: 'Bagind';
@@ -319,3 +319,6 @@ html {
 .home-flash.go { animation: home-flash var(--flash-ms, 500ms) cubic-bezier(.2,.7,.2,1) forwards; }
 @keyframes home-flash { 0% { opacity: 0 } 12% { opacity: .85 } 100% { opacity: 0 } }
 @media (prefers-reduced-motion: reduce) { .home-flash.go { animation-duration: 1ms; } }
+.font-wheel { font-family: 'Outfit', 'Avenir Next', 'Segoe UI', sans-serif; }
+:root { --wheel-size: clamp(2.6rem, 7.2vw, 6.2rem); }
+@media (max-width: 560px) { :root { --wheel-size: clamp(2.6rem, 11vw, 4rem); } }
