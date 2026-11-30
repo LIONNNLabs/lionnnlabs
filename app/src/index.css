@@ -60,12 +60,17 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2563eb;
+  background: #F2CF45;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #1d4ed8;
+  background: #D9B52F;
+}
+
+/* Firefox */
+html {
+  scrollbar-color: #F2CF45 #f1f1f1;
 }
 
 .font-chromatic {
