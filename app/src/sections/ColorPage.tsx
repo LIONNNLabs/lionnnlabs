@@ -85,7 +85,8 @@ function BeforeAfterSlider({ before, after, alt }: BeforeAfterSliderProps) {
 
 function ReviewsCarousel() {
   const { tr } = useLang();
-  const [start, setStart] = useState(0);
+  const [index, setIndex] = useState(0);
+  const [peek, setPeek] = useState<0 | 1 | -1>(0);
   const [perView, setPerView] = useState(3);
 
   useEffect(() => {
@@ -97,38 +98,59 @@ function ReviewsCarousel() {
 
   const total = chromaticReviews.length;
   if (total === 0) return null;
-  const canSlide = total > perView;
-  const visible = Array.from({ length: Math.min(perView, total) }, (_, i) => chromaticReviews[(start + i) % total]);
-  const go = (dir: number) => setStart((s) => (s + dir + total) % total);
+  const maxIndex = Math.max(0, total - perView);
+  const current = Math.min(index, maxIndex);
+  const canPrev = current > 0;
+  const canNext = current < maxIndex;
+  // On hover, the row slides a little toward the arrow so the next review peeks in.
+  const peekShift = peek === 1 && canNext ? -8 : peek === -1 && canPrev ? 8 : 0;
+
+  const arrow = (dir: 1 | -1) => (
+    <button
+      onClick={() => setIndex(Math.max(0, Math.min(maxIndex, current + dir)))}
+      onMouseEnter={() => setPeek(dir)}
+      onMouseLeave={() => setPeek(0)}
+      onFocus={() => setPeek(dir)}
+      onBlur={() => setPeek(0)}
+      disabled={dir === 1 ? !canNext : !canPrev}
+      aria-label={dir === 1 ? tr('Next review', 'Siguiente reseña') : tr('Previous review', 'Reseña anterior')}
+      className="relative z-10 shrink-0 p-2 text-black disabled:opacity-20 enabled:hover:scale-110 transition-transform"
+    >
+      <svg width="28" height="34" viewBox="0 0 28 34" fill="currentColor">
+        <path d={dir === 1 ? 'M28 17 L0 0 L0 34 Z' : 'M0 17 L28 0 L28 34 Z'} />
+      </svg>
+    </button>
+  );
 
   return (
-    <section className="bg-[#D2D2D2] py-16 md:py-24 px-4">
-      <div className="max-w-7xl mx-auto flex items-center gap-2 md:gap-8">
-        <button
-          onClick={() => go(-1)}
-          disabled={!canSlide}
-          aria-label={tr('Previous review', 'Reseña anterior')}
-          className="shrink-0 p-2 text-black disabled:opacity-20 hover:scale-110 transition-transform"
+    <section className="bg-[#D2D2D2] py-16 md:py-24 px-2 md:px-4">
+      <div className="max-w-7xl mx-auto flex items-center gap-1 md:gap-6">
+        {arrow(-1)}
+        <div
+          className="flex-1 overflow-hidden"
+          style={{
+            maskImage: 'linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%)',
+          }}
         >
-          <svg width="28" height="34" viewBox="0 0 28 34" fill="currentColor"><path d="M0 17 L28 0 L28 34 Z" /></svg>
-        </button>
-        <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-10">
-          {visible.map((review) => (
-            <div key={review.id} className="text-center text-black font-raleway">
-              <p className="text-[11px] md:text-xs font-medium tracking-[0.08em] uppercase">{review.name}</p>
-              <p className="text-base md:text-lg tracking-[0.1em] mt-5" aria-label="5 stars">★★★★★</p>
-              <p className="text-[15px] md:text-[1.05rem] leading-relaxed mt-5 max-w-[17rem] mx-auto">{review.content}</p>
-            </div>
-          ))}
+          <div
+            className="flex transition-transform duration-500 ease-out"
+            style={{ transform: `translateX(${(-current * 100) / perView + peekShift}%)` }}
+          >
+            {chromaticReviews.map((review) => (
+              <div
+                key={review.id}
+                className="shrink-0 px-6 md:px-10 text-center text-black font-raleway"
+                style={{ width: `${100 / perView}%` }}
+              >
+                <p className="text-[11px] md:text-xs font-medium tracking-[0.08em] uppercase">{review.name}</p>
+                <p className="text-base md:text-lg tracking-[0.1em] mt-5" aria-label="5 stars">★★★★★</p>
+                <p className="text-[15px] md:text-[1.05rem] leading-relaxed mt-5 max-w-[17rem] mx-auto">{review.content}</p>
+              </div>
+            ))}
+          </div>
         </div>
-        <button
-          onClick={() => go(1)}
-          disabled={!canSlide}
-          aria-label={tr('Next review', 'Siguiente reseña')}
-          className="shrink-0 p-2 text-black disabled:opacity-20 hover:scale-110 transition-transform"
-        >
-          <svg width="28" height="34" viewBox="0 0 28 34" fill="currentColor"><path d="M28 17 L0 0 L0 34 Z" /></svg>
-        </button>
+        {arrow(1)}
       </div>
     </section>
   );
@@ -300,15 +322,15 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
       </div>
 
       {/* NODE TREE + FILM PRINT LUTS */}
-      <section className="bg-[#D2D2D2] text-black px-5 md:px-10 pt-20 md:pt-28 pb-6 md:pb-8">
-        <div className="max-w-[86rem] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20">
+      <section className="bg-[#D2D2D2] text-black px-5 md:px-10 pt-20 md:pt-36 pb-6 md:pb-12">
+        <div className="max-w-[75rem] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-x-[13rem]">
           <div>
             <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] items-center gap-6 sm:gap-10">
               <div className="text-center">
-                <h2 className="font-chromatic uppercase text-[2.4rem] leading-none">Chromatic</h2>
-                <p className="font-raleway font-light uppercase text-lg mt-1">Powergrade</p>
+                <h2 className="font-chromatic uppercase text-[2rem] lg:text-[1.6rem] leading-none">Chromatic</h2>
+                <p className="font-raleway font-light uppercase text-base lg:text-[0.95rem] mt-1">Powergrade</p>
               </div>
-              <p className="font-raleway font-light text-sm leading-snug text-center sm:text-justify">
+              <p className="font-raleway font-light text-sm lg:text-[0.72rem] leading-snug text-center sm:text-justify sm:max-w-[15rem] sm:ml-auto">
                 {tr(
                   'A complete, step-by-step node tree for DaVinci Resolve. From camera input to film print, every stage is labeled so you can shape your own look with full control.',
                   'Un árbol de nodos completo, paso a paso, para DaVinci Resolve. Desde la entrada de cámara hasta la copia de película, cada etapa está etiquetada para que construyas tu propio look con total control.'
@@ -318,17 +340,17 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
             <img
               src="/images/chromatic-node-tree.png"
               alt="Chromatic Powergrade node tree"
-              className="w-full mt-10 md:mt-14"
+              className="w-full mt-10 md:mt-11"
               loading="lazy"
             />
           </div>
           <div>
             <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] items-center gap-6 sm:gap-10">
-              <h2 className="font-raleway text-[1.75rem] leading-none text-center sm:min-w-[11.5rem]">
+              <h2 className="font-raleway text-[1.6rem] lg:text-[1.3rem] leading-none text-center">
                 <span className="font-bold">Film</span>
                 <span className="font-light">Print</span> <span className="font-bold">LUTs</span>
               </h2>
-              <p className="font-raleway font-light text-sm leading-snug text-center sm:text-justify">
+              <p className="font-raleway font-light text-sm lg:text-[0.72rem] leading-snug text-center sm:text-justify sm:max-w-[15rem] sm:ml-auto">
                 {tr(
                   'Four film emulation LUTs to finish your grade. Switch between classic Kodak and Fuji print stocks, a natural daylight negative, or a black & white slide film, all inside the same Powergrade.',
                   'Cuatro LUTs de emulación de película para terminar tu corrección. Elige entre las clásicas copias de Kodak y Fuji, un negativo de luz día natural o una diapositiva en blanco y negro, todo dentro del mismo Powergrade.'
@@ -338,7 +360,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
             <img
               src="/images/filmprint-luts-nodes.png"
               alt="Film Print LUTs nodes"
-              className="w-full mt-10 md:mt-14"
+              className="w-full mt-10 md:mt-11"
               loading="lazy"
             />
           </div>
