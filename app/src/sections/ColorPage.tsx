@@ -201,9 +201,9 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
         </motion.div>
 
         {/* HERO CONTENT */}
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center">
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center">
           <motion.h1
-            className="text-5xl md:text-7xl lg:text-8xl font-extralight text-white tracking-[0.15em] uppercase mb-4"
+            className="font-chromatic text-[#F2CF45] text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] leading-none uppercase"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -212,12 +212,12 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
           </motion.h1>
 
           <motion.p
-            className="font-sketchy text-2xl text-white/90 mb-8"
+            className="font-raleway font-light text-white text-2xl md:text-[2.1rem] uppercase tracking-[0.02em] mt-3 md:mt-5"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            DAVINCI RESOLVE POWERGRADE
+            Powergrade
           </motion.p>
 
           <motion.button
@@ -225,7 +225,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
               const productsSection = document.getElementById('color-products');
               productsSection?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="bg-white text-black px-8 py-3 rounded-lg font-medium hover:bg-neutral-200 transition-colors"
+            className="font-raleway font-bold bg-black text-white text-xl md:text-[1.75rem] px-8 md:px-10 py-3 md:py-4 rounded-full mt-10 md:mt-12 hover:bg-[#F22206] transition-colors"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -234,12 +234,14 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
           </motion.button>
 
           <motion.p
-            className="text-white/80 max-w-xl mt-8 text-sm text-center"
+            className="font-raleway font-light text-white text-base md:text-[1.35rem] leading-snug mt-12 md:mt-14 max-w-2xl"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            {powergrade.description}
+            My custom Davinci Resolve Powergrade made
+            <br className="hidden md:block" />{' '}
+            for even more control and customization over your final look.
           </motion.p>
         </div>
       </div>

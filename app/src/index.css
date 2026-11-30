@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Permanent+Marker&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Permanent+Marker&family=Gloock&family=Raleway:wght@300;400;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -58,6 +58,14 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #1d4ed8;
+}
+
+.font-chromatic {
+  font-family: 'Gloock', serif;
+}
+
+.font-raleway {
+  font-family: 'Raleway', sans-serif;
 }
 
 /* Sketchy font style for headings */
