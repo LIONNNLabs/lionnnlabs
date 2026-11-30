@@ -44,12 +44,13 @@ const ITEMS: Item[] = [
 // Ajustes (los de la maqueta)
 const BLUR_PX = 6;          // desenfoque de las palabras que no están al centro
 const AUTO_SECONDS = 2.4;   // giro automático (0 = apagado)
-const FRAME_OPACITY = 0.4;  // brillo del fotograma de fondo
+const FRAME_OPACITY = 0.5;  // brillo del fotograma opcional
+const HOVER_DELAY = 450;   // ms que el mouse debe quedarse sobre una palabra para girarla
 const STEP = 0.42;          // separación entre palabras (radianes)
 const COPIES = 3;           // vueltas repetidas para que el tambor nunca se vacíe
 
 const BONE = '#F2EEE6';
-const ASH = '#7D7872';
+const ASH = 'rgba(242,238,230,.78)';
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 
@@ -63,7 +64,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
   const [loaded, setLoaded] = useState<Record<number, boolean>>({});
   const wordRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const sizeRef = useRef<HTMLSpanElement>(null);
-  const st = useRef({ pos: 0, target: 0, lastInput: 0, hovering: false, dragY: null as number | null, dragPos: 0, moved: false, acc: 0 });
+  const st = useRef({ pos: 0, target: 0, lastInput: 0, hovering: false, dragY: null as number | null, dragPos: 0, moved: false, acc: 0, hoverTimer: 0, mouseX: 0, mouseY: 0, lastMoveX: -999, lastMoveY: -999 });
 
   // Carga perezosa del fotograma
   useEffect(() => {
@@ -146,23 +147,26 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
       className="relative w-screen h-screen overflow-hidden bg-[#050505] select-none"
       style={{ color: BONE }}
     >
-      {/* FOTOGRAMAS */}
-      <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+      {/* FONDO: luz de colores desenfocada + grano (solo CSS, carga instantánea) */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div className="home-aura absolute -inset-[10%]" />
+        {/* Fotograma opcional por opción (si `img` tiene ruta) */}
         {ITEMS.map((item, i) => (
           <div
             key={item.key}
             className="absolute inset-0 bg-cover bg-center"
             style={{
-              backgroundImage: item.img && loaded[i] ? `url("${item.img}")` : item.placeholder,
-              opacity: active === i ? FRAME_OPACITY : 0,
+              backgroundImage: item.img && loaded[i] ? `url("${item.img}")` : 'none',
+              opacity: item.img && active === i ? FRAME_OPACITY : 0,
               transition: 'opacity .5s ease',
             }}
           />
         ))}
         <div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(ellipse at 35% 50%, transparent 30%, rgba(0,0,0,.9) 100%)' }}
+          style={{ background: 'linear-gradient(to bottom, rgba(10,8,12,.35) 0%, transparent 22%, transparent 70%, rgba(10,8,12,.55) 100%)' }}
         />
+        <div className="home-grain absolute -inset-[50%]" />
       </div>
 
       {/* BARRA SUPERIOR */}
@@ -266,14 +270,26 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                   transformOrigin: '.4em 50%',
                   willChange: 'transform, opacity, filter',
                   WebkitTapHighlightColor: 'transparent',
+                  textShadow: '0 2px 30px rgba(20,12,20,.35)',
                 }}
-                onMouseMove={() => {
-                  // Al pasar el mouse, la palabra se mueve al centro
+                onMouseEnter={(e) => {
+                  // La palabra viene al centro solo si el mouse se queda quieto
+                  // sobre ella un momento (HOVER_DELAY) y se movió desde el último giro.
                   const s = st.current;
-                  if (Math.abs(s.target - s.pos) > 0.05) return;
-                  if (Math.abs(distance(k)) >= 0.5) bringToCenter(k);
-                  else s.lastInput = performance.now();
+                  const x = e.clientX, y = e.clientY;
+                  if (s.hoverTimer) clearTimeout(s.hoverTimer);
+                  s.hoverTimer = window.setTimeout(() => {
+                    if (Math.hypot(s.mouseX - s.lastMoveX, s.mouseY - s.lastMoveY) < 24) return;
+                    if (Math.abs(s.target - s.pos) > 0.05) return;
+                    if (Math.abs(distance(k)) >= 0.5) {
+                      bringToCenter(k);
+                      s.lastMoveX = s.mouseX; s.lastMoveY = s.mouseY;
+                    }
+                  }, HOVER_DELAY);
+                  s.mouseX = x; s.mouseY = y;
                 }}
+                onMouseMove={(e) => { st.current.mouseX = e.clientX; st.current.mouseY = e.clientY; }}
+                onMouseLeave={() => { const s = st.current; if (s.hoverTimer) { clearTimeout(s.hoverTimer); s.hoverTimer = 0; } }}
                 onClick={(e) => {
                   e.preventDefault();
                   if (st.current.moved) { st.current.moved = false; return; }
