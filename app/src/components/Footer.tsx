@@ -37,16 +37,16 @@ export function Footer({ fixed = false, onNavigate }: FooterProps) {
       <div className="w-full flex flex-col sm:flex-row items-center sm:justify-between gap-1 sm:gap-3">
         {/* Left - Copyright */}
         <div className="pointer-events-auto">
-          <div className="flex items-center gap-2 text-white text-[11px] sm:text-xs font-medium whitespace-nowrap">
+          <div className="flex items-center gap-2 text-[#14182B] text-[11px] sm:text-xs font-medium whitespace-nowrap">
             <span>© LionnnLabs 2026</span>
-            <span className="text-white/60">•</span>
+            <span className="text-[#14182B]/40">•</span>
             <button className="hover:underline">{tr('TERMS AND CONDITIONS', 'TÉRMINOS Y CONDICIONES')}</button>
           </div>
         </div>
 
         {/* Right - Social */}
         <div className="pointer-events-auto">
-          <div className="flex items-center gap-2 text-white text-[11px] sm:text-xs font-medium whitespace-nowrap">
+          <div className="flex items-center gap-2 text-[#14182B] text-[11px] sm:text-xs font-medium whitespace-nowrap">
 <a
   href="https://www.instagram.com/_lionnn_____/"
   target="_blank"
@@ -56,7 +56,7 @@ export function Footer({ fixed = false, onNavigate }: FooterProps) {
   <Instagram className="w-3 h-3" />
   <span>INSTAGRAM</span>
 </a>
-            <span className="text-white/60">•</span>
+            <span className="text-[#14182B]/40">•</span>
             <button className="flex items-center gap-2 hover:opacity-80 transition-opacity">
               <Mail className="w-3 h-3" />
               <span>MAIL</span>

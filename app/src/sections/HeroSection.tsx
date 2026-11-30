@@ -49,8 +49,8 @@ const HOVER_DELAY = 450;   // ms que el mouse debe quedarse sobre una palabra pa
 const STEP = 0.42;          // separación entre palabras (radianes)
 const COPIES = 3;           // vueltas repetidas para que el tambor nunca se vacíe
 
-const BONE = '#F2EEE6';
-const ASH = 'rgba(242,238,230,.78)';
+const INK = '#14182B';            // azul casi negro para el texto
+const ASH = 'rgba(20,24,43,.55)';
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 
@@ -102,7 +102,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
         el.style.transform = `translate3d(0,${y - half}px,${z}px) rotateX(${-ang}rad) skewY(${d * -1.2}deg)`;
         el.style.opacity = Math.max(0, 1 - ad * 0.34).toFixed(3);
         el.style.filter = ad < 0.15 ? 'none' : `blur(${(Math.min(ad, 3) * BLUR_PX * 0.75).toFixed(2)}px)`;
-        el.style.color = ad < 0.5 ? BONE : 'rgba(242,238,230,.7)';
+        el.style.color = ad < 0.5 ? INK : 'rgba(20,24,43,.7)';
       });
       const idx = mod(Math.round(s.pos), N);
       if (idx !== lastActive) { lastActive = idx; setActive(idx); }
@@ -144,8 +144,8 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
 
   return (
     <section
-      className="relative w-screen h-screen overflow-hidden bg-[#050505] select-none"
-      style={{ color: BONE }}
+      className="relative w-screen h-screen overflow-hidden bg-[#ECE8DF] select-none"
+      style={{ color: INK }}
     >
       {/* FONDO: luz de colores desenfocada + grano (solo CSS, carga instantánea) */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -164,16 +164,16 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
         ))}
         <div
           className="absolute inset-0"
-          style={{ background: 'linear-gradient(to bottom, rgba(10,8,12,.35) 0%, transparent 22%, transparent 70%, rgba(10,8,12,.55) 100%)' }}
+          style={{ background: 'linear-gradient(to bottom, rgba(236,232,223,.0) 0%, transparent 100%)' }}
         />
         <div className="home-grain absolute -inset-[50%]" />
       </div>
 
       {/* BARRA SUPERIOR */}
       <div className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between gap-4 py-5 px-5 md:px-8 font-raleway">
-        <img src="/logo.png" alt="LIONNN LABS" className="h-5 md:h-7 w-auto object-contain brightness-0 invert opacity-90" />
+        <img src="/logo.png" alt="LIONNN LABS" className="h-5 md:h-7 w-auto object-contain brightness-0 opacity-90" />
         <div className="flex items-center gap-4 md:gap-6 text-[11px] font-medium tracking-[0.2em] uppercase">
-          <LanguageToggle />
+          <LanguageToggle dark />
           <button
             onClick={() => setIsCartOpen(true)}
             className="min-w-0 min-h-0 flex items-center gap-2 hover:opacity-60 transition-opacity uppercase tracking-[0.2em]"
@@ -270,7 +270,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                   transformOrigin: '.4em 50%',
                   willChange: 'transform, opacity, filter',
                   WebkitTapHighlightColor: 'transparent',
-                  textShadow: '0 2px 30px rgba(20,12,20,.35)',
+                  textShadow: '0 1px 24px rgba(236,232,223,.35)',
                 }}
                 onMouseEnter={(e) => {
                   // La palabra viene al centro solo si el mouse se queda quieto
