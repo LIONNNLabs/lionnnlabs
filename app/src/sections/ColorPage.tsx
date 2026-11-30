@@ -203,7 +203,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
         {/* HERO CONTENT */}
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center">
           <motion.h1
-            className="font-chromatic text-[#F2CF45] text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] leading-none uppercase"
+            className="font-chromatic text-[#F2CF45] text-6xl sm:text-7xl md:text-8xl lg:text-[7rem] leading-none uppercase"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
