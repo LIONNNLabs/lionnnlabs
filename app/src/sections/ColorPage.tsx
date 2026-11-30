@@ -1,3 +1,4 @@
+import { useLang, LanguageToggle } from '@/context/LanguageContext';
 import { useState, useRef, useEffect } from 'react';
 import { User, Lock } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -14,6 +15,7 @@ interface BeforeAfterSliderProps {
 const LOG_LOOK_FILTER = 'saturate(0.35) contrast(0.62) brightness(1.12)';
 
 function BeforeAfterSlider({ before, after, alt }: BeforeAfterSliderProps) {
+  const { tr } = useLang();
   const [position, setPosition] = useState(27);
   const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -45,7 +47,7 @@ function BeforeAfterSlider({ before, after, alt }: BeforeAfterSliderProps) {
         moveTo(e.clientX);
       }}
       role="slider"
-      aria-label={`${alt}: before and after`}
+      aria-label={`${alt}: ${tr('before and after', 'antes y después')}`}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(position)}
@@ -68,10 +70,10 @@ function BeforeAfterSlider({ before, after, alt }: BeforeAfterSliderProps) {
         />
       </div>
       <span className="absolute top-3 left-3 md:top-4 md:left-4 font-raleway font-semibold text-white text-[10px] md:text-xs tracking-[0.15em] uppercase border-[1.5px] border-white rounded-md px-2.5 py-1 md:px-3 md:py-1.5 pointer-events-none">
-        Before
+        {tr('Before', 'Antes')}
       </span>
       <span className="absolute top-3 right-3 md:top-4 md:right-4 font-raleway font-semibold text-white text-[10px] md:text-xs tracking-[0.15em] uppercase border-[1.5px] border-white rounded-md px-2.5 py-1 md:px-3 md:py-1.5 pointer-events-none">
-        After
+        {tr('After', 'Después')}
       </span>
       <div
         className="absolute top-0 bottom-0 w-[2px] bg-white pointer-events-none"
@@ -82,6 +84,7 @@ function BeforeAfterSlider({ before, after, alt }: BeforeAfterSliderProps) {
 }
 
 function ReviewsCarousel() {
+  const { tr } = useLang();
   const [start, setStart] = useState(0);
   const [perView, setPerView] = useState(3);
 
@@ -104,7 +107,7 @@ function ReviewsCarousel() {
         <button
           onClick={() => go(-1)}
           disabled={!canSlide}
-          aria-label="Previous review"
+          aria-label={tr('Previous review', 'Reseña anterior')}
           className="shrink-0 p-2 text-black disabled:opacity-20 hover:scale-110 transition-transform"
         >
           <svg width="28" height="34" viewBox="0 0 28 34" fill="currentColor"><path d="M0 17 L28 0 L28 34 Z" /></svg>
@@ -121,7 +124,7 @@ function ReviewsCarousel() {
         <button
           onClick={() => go(1)}
           disabled={!canSlide}
-          aria-label="Next review"
+          aria-label={tr('Next review', 'Siguiente reseña')}
           className="shrink-0 p-2 text-black disabled:opacity-20 hover:scale-110 transition-transform"
         >
           <svg width="28" height="34" viewBox="0 0 28 34" fill="currentColor"><path d="M28 17 L0 0 L0 34 Z" /></svg>
@@ -140,12 +143,13 @@ const VIMEO_VIDEO_ID = '718346512';
 const TUTORIAL_VIMEO_ID = '';
 
 const navItems = [
-  { id: 'color', label: 'POWERGRADE' },
-  { id: 'sfx', label: 'SFX · SOON' },
+  { id: 'color', label: 'POWERGRADE', labelEs: 'POWERGRADE' },
+  { id: 'sfx', label: 'SFX · SOON', labelEs: 'SFX · PRONTO' },
 ];
 
 export function ColorPage({ onNavigate }: ColorPageProps) {
   const { buyNow, totalItems, setIsCartOpen } = useCart();
+  const { tr, lang } = useLang();
   const powergrade = products.find(p => p.id === 'color-powergrade')!;
   const [playTutorial, setPlayTutorial] = useState(false);
   const [tutorialSoon, setTutorialSoon] = useState(false);
@@ -192,14 +196,14 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
             <div key={item.id} className="flex items-center">
               {item.id === 'sfx' ? (
                 <span className="relative text-white/30 tracking-[0.2em] md:tracking-[0.25em] text-xs md:text-sm font-light uppercase cursor-not-allowed select-none whitespace-nowrap">
-                  {item.label}
+                  {tr(item.label, item.labelEs)}
                 </span>
               ) : (
                 <button
                   onClick={() => onNavigate?.(item.id)}
                   className="group relative text-white/80 hover:text-white transition-all duration-500 tracking-[0.2em] md:tracking-[0.25em] text-xs md:text-sm font-light uppercase whitespace-nowrap"
                 >
-                  {item.label}
+                  {tr(item.label, item.labelEs)}
                   <span className="absolute inset-0 -m-3 bg-white/0 rounded-full blur-lg transition-all duration-500 group-hover:bg-white/10" />
                 </button>
               )}
@@ -217,12 +221,13 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
         >
+          <LanguageToggle />
           <button
             onClick={() => setIsCartOpen(true)}
             className="text-white/70 hover:text-white transition-colors duration-300 flex items-center gap-2 text-xs tracking-wider uppercase"
           >
             <Lock className="w-4 h-4" />
-            <span>CART</span>
+            <span>{tr('CART', 'CARRITO')}</span>
             {totalItems > 0 && (
               <span className="bg-white/20 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center">
                 {totalItems}
@@ -231,7 +236,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
           </button>
           <button className="text-white/70 hover:text-white transition-colors duration-300 flex items-center gap-2 text-xs tracking-wider uppercase">
             <User className="w-4 h-4" />
-            <span>LOG IN</span>
+            <span>{tr('LOG IN', 'INGRESAR')}</span>
           </button>
         </motion.div>
 
@@ -278,7 +283,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            BUY NOW
+            {tr('BUY NOW', 'COMPRAR')}
           </motion.button>
 
           <motion.p
@@ -287,9 +292,9 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            My custom Davinci Resolve Powergrade made
+            {tr('My custom Davinci Resolve Powergrade made', 'Mi Powergrade personalizado para DaVinci Resolve,')}
             <br className="hidden md:block" />{' '}
-            for even more control and customization over your final look.
+            {tr('for even more control and customization over your final look.', 'creado para darte más control y personalización en tu look final.')}
           </motion.p>
         </div>
       </div>
@@ -304,8 +309,10 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
                 <p className="font-raleway font-light uppercase text-lg mt-1">Powergrade</p>
               </div>
               <p className="font-raleway font-light text-sm leading-snug text-center sm:text-justify">
-                A complete, step-by-step node tree for DaVinci Resolve. From camera input to film print, every stage is
-                labeled so you can shape your own look with full control.
+                {tr(
+                  'A complete, step-by-step node tree for DaVinci Resolve. From camera input to film print, every stage is labeled so you can shape your own look with full control.',
+                  'Un árbol de nodos completo, paso a paso, para DaVinci Resolve. Desde la entrada de cámara hasta la copia de película, cada etapa está etiquetada para que construyas tu propio look con total control.'
+                )}
               </p>
             </div>
             <img
@@ -322,8 +329,10 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
                 <span className="font-light">Print</span> <span className="font-bold">LUTs</span>
               </h2>
               <p className="font-raleway font-light text-sm leading-snug text-center sm:text-justify">
-                Four film emulation LUTs to finish your grade. Switch between classic Kodak and Fuji print stocks, a
-                natural daylight negative, or a black &amp; white slide film, all inside the same Powergrade.
+                {tr(
+                  'Four film emulation LUTs to finish your grade. Switch between classic Kodak and Fuji print stocks, a natural daylight negative, or a black & white slide film, all inside the same Powergrade.',
+                  'Cuatro LUTs de emulación de película para terminar tu corrección. Elige entre las clásicas copias de Kodak y Fuji, un negativo de luz día natural o una diapositiva en blanco y negro, todo dentro del mismo Powergrade.'
+                )}
               </p>
             </div>
             <img
@@ -365,11 +374,11 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
               onClick={handleBuyNow}
               className="font-raleway font-bold bg-black text-white text-2xl xl:text-[2.3rem] px-8 xl:px-10 py-4 xl:py-6 rounded-[1.75rem] hover:bg-[#F2CF45] hover:text-black transition-colors leading-none"
             >
-              BUY NOW
+              {tr('BUY NOW', 'COMPRAR')}
             </button>
             <div className="font-raleway text-sm xl:text-[0.95rem] leading-snug max-w-[26rem]">
-              <p className="font-bold uppercase">Includes:</p>
-              {powergrade.includes?.map((item) => (
+              <p className="font-bold uppercase">{tr('Includes:', 'Incluye:')}</p>
+              {(lang === 'es' && powergrade.includesEs ? powergrade.includesEs : powergrade.includes)?.map((item) => (
                 <p key={item} className="font-light">{item}</p>
               ))}
             </div>
@@ -390,7 +399,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
             />
           ) : (
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-              <h3 className="font-raleway font-bold uppercase text-3xl md:text-5xl">How To Use</h3>
+              <h3 className="font-raleway font-bold uppercase text-3xl md:text-5xl">{tr('How To Use', 'Cómo usarlo')}</h3>
               <button
                 onClick={() => (TUTORIAL_VIMEO_ID ? setPlayTutorial(true) : setTutorialSoon(true))}
                 aria-label="Play tutorial"
@@ -401,7 +410,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
                 </svg>
               </button>
               <p className={`font-raleway font-light text-sm mt-4 h-5 transition-opacity ${tutorialSoon ? 'opacity-80' : 'opacity-0'}`}>
-                Tutorial coming soon
+                {tr('Tutorial coming soon', 'Tutorial muy pronto')}
               </p>
               <p className="font-chromatic uppercase text-4xl md:text-[3.4rem] leading-none mt-8 md:mt-14">Chromatic</p>
               <p className="font-raleway font-light uppercase text-lg md:text-[1.6rem] mt-2">Powergrade</p>

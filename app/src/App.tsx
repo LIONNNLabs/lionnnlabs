@@ -1,3 +1,4 @@
+import { LanguageProvider } from '@/context/LanguageContext';
 import { useState } from 'react';
 import { CartProvider, useCart } from '@/context/CartContext';
 import { Footer } from '@/components/Footer';
@@ -52,9 +53,11 @@ function AppContent() {
 
 function App() {
   return (
-    <CartProvider>
-      <AppContent />
-    </CartProvider>
+    <LanguageProvider>
+      <CartProvider>
+        <AppContent />
+      </CartProvider>
+    </LanguageProvider>
   );
 }
 

@@ -1,3 +1,4 @@
+import { useLang, LanguageToggle } from '@/context/LanguageContext';
 import { motion } from 'framer-motion';
 import { User, Lock } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
@@ -21,6 +22,7 @@ const VIMEO_VIDEO_ID = '748944647';
 
 export function HeroSection({ onNavigate }: HeroSectionProps) {
   const { totalItems, setIsCartOpen } = useCart();
+  const { tr } = useLang();
   const [videoLoaded, setVideoLoaded] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
@@ -63,6 +65,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
 
       {/* TOP BAR - Actions only */}
       <div className="absolute top-0 right-0 z-30 flex items-center gap-6 py-6 px-8">
+        <LanguageToggle />
         <motion.div
           className="flex items-center gap-6"
           initial={{ opacity: 0 }}
@@ -74,7 +77,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
             className="text-white/70 hover:text-white transition-colors duration-300 flex items-center gap-2 text-xs tracking-wider uppercase"
           >
             <Lock className="w-4 h-4" />
-            <span>CART</span>
+            <span>{tr('CART', 'CARRITO')}</span>
             {totalItems > 0 && (
               <span className="bg-white/20 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center">
                 {totalItems}
@@ -84,7 +87,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
           
           <button className="text-white/70 hover:text-white transition-colors duration-300 flex items-center gap-2 text-xs tracking-wider uppercase">
             <User className="w-4 h-4" />
-            <span>LOG IN</span>
+            <span>{tr('LOG IN', 'INGRESAR')}</span>
           </button>
         </motion.div>
       </div>
@@ -129,9 +132,9 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.5 + index * 0.1 }}
-              title={COMING_SOON.includes(item.id) ? 'Coming soon' : `Browse ${item.label}`}
+              title={COMING_SOON.includes(item.id) ? tr('Coming soon', 'Próximamente') : item.label}
             >
-              {COMING_SOON.includes(item.id) ? `${item.label} | COMING SOON` : item.label}
+              {COMING_SOON.includes(item.id) ? `${item.label} | ${tr('COMING SOON', 'PRÓXIMAMENTE')}` : item.label}
             </motion.button>
           ))}
         </motion.nav>

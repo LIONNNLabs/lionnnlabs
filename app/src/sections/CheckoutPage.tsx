@@ -1,3 +1,4 @@
+import { useLang, LanguageToggle } from '@/context/LanguageContext';
 import { useState } from 'react';
 import { Lock, HelpCircle } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
@@ -8,6 +9,7 @@ interface CheckoutPageProps {
 
 export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
   const { items, totalPrice } = useCart();
+  const { tr } = useLang();
   const [email, setEmail] = useState('');
   const [cardNumber, setCardNumber] = useState('');
   const [expiry, setExpiry] = useState('');
@@ -25,7 +27,7 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    alert('Thank you for your purchase! This is a demo checkout.');
+    alert(tr('Thank you for your purchase! This is a demo checkout.', '¡Gracias por tu compra! Este es un checkout de demostración.'));
     onNavigate('home');
   };
 
@@ -33,7 +35,8 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
     <div className="min-h-screen bg-white text-neutral-950 pt-12 md:pt-24 pb-12">
       <div className="max-w-6xl mx-auto px-4">
         {/* Logo */}
-        <div className="flex justify-center mb-8">
+        <div className="relative flex justify-center mb-8">
+          <LanguageToggle dark className="absolute right-0 top-1" />
           <button onClick={() => onNavigate('home')} className="flex flex-col items-center">
             <img
               src="/logo.png"
@@ -50,14 +53,14 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
               {/* Contact Section */}
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-lg font-semibold">Contact</h3>
-                  <button type="button" className="text-lion-red text-sm">Sign in</button>
+                  <h3 className="text-lg font-semibold">{tr('Contact', 'Contacto')}</h3>
+                  <button type="button" className="text-lion-red text-sm">{tr('Sign in', 'Iniciar sesión')}</button>
                 </div>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Email"
+                  placeholder={tr('Email', 'Correo electrónico')}
                   className="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-lion-red focus:border-transparent bg-white text-neutral-950 placeholder:text-neutral-400 min-w-0"
                   required
                 />
@@ -68,19 +71,19 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
                     onChange={(e) => setEmailOffers(e.target.checked)}
                     className="w-4 h-4 text-lion-red rounded focus:ring-lion-red"
                   />
-                  <span>Email me with news and offers</span>
+                  <span>{tr('Email me with news and offers', 'Quiero recibir novedades y ofertas')}</span>
                 </label>
               </div>
 
               {/* Payment Section */}
               <div>
-                <h3 className="text-lg font-semibold mb-1">Payment</h3>
-                <p className="text-sm text-neutral-500 mb-4">All transactions are secure and encrypted.</p>
+                <h3 className="text-lg font-semibold mb-1">{tr('Payment', 'Pago')}</h3>
+                <p className="text-sm text-neutral-500 mb-4">{tr('All transactions are secure and encrypted.', 'Todas las transacciones son seguras y están cifradas.')}</p>
                 
                 <div className="border border-neutral-300 rounded-lg overflow-hidden">
                   {/* Payment Method Header */}
                   <div className="bg-neutral-50 px-4 py-3 flex items-center justify-between border-b border-neutral-300">
-                    <span className="font-medium">Credit card</span>
+                    <span className="font-medium">{tr('Credit card', 'Tarjeta de crédito')}</span>
                     <div className="flex items-center gap-2">
                       <span className="text-xs text-neutral-500 italic">VISA</span>
                       <div className="w-8 h-5 bg-gradient-to-r from-red-500 to-yellow-500 rounded" />
@@ -94,7 +97,7 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
                         type="text"
                         value={cardNumber}
                         onChange={(e) => setCardNumber(e.target.value)}
-                        placeholder="Card number"
+                        placeholder={tr('Card number', 'Número de tarjeta')}
                         className="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-lion-red focus:border-transparent bg-white text-neutral-950 placeholder:text-neutral-400 min-w-0 pr-10"
                         required
                       />
@@ -105,7 +108,7 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
                         type="text"
                         value={expiry}
                         onChange={(e) => setExpiry(e.target.value)}
-                        placeholder="Expiration date (MM / YY)"
+                        placeholder={tr('Expiration date (MM / YY)', 'Vencimiento (MM / AA)')}
                         className="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-lion-red focus:border-transparent bg-white text-neutral-950 placeholder:text-neutral-400 min-w-0"
                         required
                       />
@@ -114,7 +117,7 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
                           type="text"
                           value={cvc}
                           onChange={(e) => setCvc(e.target.value)}
-                          placeholder="Security code"
+                          placeholder={tr('Security code', 'Código de seguridad')}
                           className="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-lion-red focus:border-transparent bg-white text-neutral-950 placeholder:text-neutral-400 min-w-0 pr-10"
                           required
                         />
@@ -125,7 +128,7 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
                       type="text"
                       value={nameOnCard}
                       onChange={(e) => setNameOnCard(e.target.value)}
-                      placeholder="Name on card"
+                      placeholder={tr('Name on card', 'Nombre en la tarjeta')}
                       className="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-lion-red focus:border-transparent bg-white text-neutral-950 placeholder:text-neutral-400 min-w-0"
                       required
                     />
@@ -135,7 +138,7 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
 
               {/* Billing Address */}
               <div>
-                <h3 className="text-lg font-semibold mb-4">Billing address</h3>
+                <h3 className="text-lg font-semibold mb-4">{tr('Billing address', 'Dirección de facturación')}</h3>
                 <div className="space-y-4">
                   <select
                     value={country}
@@ -153,7 +156,7 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
                       type="text"
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
-                      placeholder="First name"
+                      placeholder={tr('First name', 'Nombre')}
                       className="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-lion-red focus:border-transparent bg-white text-neutral-950 placeholder:text-neutral-400 min-w-0"
                       required
                     />
@@ -161,7 +164,7 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
                       type="text"
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
-                      placeholder="Last name"
+                      placeholder={tr('Last name', 'Apellido')}
                       className="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-lion-red focus:border-transparent bg-white text-neutral-950 placeholder:text-neutral-400 min-w-0"
                       required
                     />
@@ -170,7 +173,7 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
                     type="text"
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
-                    placeholder="Address"
+                    placeholder={tr('Address', 'Dirección')}
                     className="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-lion-red focus:border-transparent bg-white text-neutral-950 placeholder:text-neutral-400 min-w-0"
                     required
                   />
@@ -178,7 +181,7 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
                     type="text"
                     value={apartment}
                     onChange={(e) => setApartment(e.target.value)}
-                    placeholder="Apartment, suite, etc. (optional)"
+                    placeholder={tr('Apartment, suite, etc. (optional)', 'Departamento, piso, etc. (opcional)')}
                     className="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-lion-red focus:border-transparent bg-white text-neutral-950 placeholder:text-neutral-400 min-w-0"
                   />
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -186,7 +189,7 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
                       type="text"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      placeholder="City"
+                      placeholder={tr('City', 'Ciudad')}
                       className="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-lion-red focus:border-transparent bg-white text-neutral-950 placeholder:text-neutral-400 min-w-0"
                       required
                     />
@@ -195,7 +198,7 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
                       onChange={(e) => setRegion(e.target.value)}
                       className="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-lion-red focus:border-transparent bg-white text-neutral-950 placeholder:text-neutral-400 min-w-0"
                     >
-                      <option value="">Region</option>
+                      <option value="">{tr('Region', 'Región')}</option>
                       <option>Lima</option>
                       <option>Cusco</option>
                       <option>Arequipa</option>
@@ -204,7 +207,7 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
                       type="text"
                       value={postalCode}
                       onChange={(e) => setPostalCode(e.target.value)}
-                      placeholder="Postal code (optional)"
+                      placeholder={tr('Postal code (optional)', 'Código postal (opcional)')}
                       className="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-lion-red focus:border-transparent bg-white text-neutral-950 placeholder:text-neutral-400 min-w-0"
                     />
                   </div>
@@ -216,15 +219,15 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
                 type="submit"
                 className="w-full bg-lion-red text-white py-4 rounded-lg font-medium hover:bg-lion-red-dark transition-colors"
               >
-                Pay now
+                {tr('Pay now', 'Pagar ahora')}
               </button>
 
               {/* Footer Links */}
               <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-lion-red">
-                <button type="button" className="hover:underline">Refund policy</button>
-                <button type="button" className="hover:underline">Shipping</button>
-                <button type="button" className="hover:underline">Terms of service</button>
-                <button type="button" className="hover:underline">Cancellations</button>
+                <button type="button" className="hover:underline">{tr('Refund policy', 'Política de reembolso')}</button>
+                <button type="button" className="hover:underline">{tr('Shipping', 'Envío')}</button>
+                <button type="button" className="hover:underline">{tr('Terms of service', 'Términos del servicio')}</button>
+                <button type="button" className="hover:underline">{tr('Cancellations', 'Cancelaciones')}</button>
               </div>
             </form>
           </div>
@@ -257,11 +260,11 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
               <div className="flex gap-2 mb-4">
                 <input
                   type="text"
-                  placeholder="Discount code"
+                  placeholder={tr('Discount code', 'Código de descuento')}
                   className="flex-1 px-4 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-lion-red focus:border-transparent bg-white text-neutral-950 placeholder:text-neutral-400 min-w-0"
                 />
                 <button className="px-4 py-2 bg-neutral-200 text-neutral-600 rounded-lg font-medium hover:bg-neutral-300 transition-colors">
-                  Apply
+                  {tr('Apply', 'Aplicar')}
                 </button>
               </div>
             </div>

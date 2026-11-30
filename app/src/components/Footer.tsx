@@ -1,3 +1,4 @@
+import { useLang } from '@/context/LanguageContext';
 import { Instagram, Mail } from 'lucide-react';
 
 interface FooterProps {
@@ -6,23 +7,24 @@ interface FooterProps {
 }
 
 export function Footer({ fixed = false, onNavigate }: FooterProps) {
+  const { tr } = useLang();
   if (!fixed) {
     const linkClass = 'block text-left text-white/85 hover:text-white transition-colors';
     return (
       <footer className="bg-black text-white font-raleway px-6 md:px-11 pt-14 md:pt-16 pb-24 md:pb-40">
         <div className="grid grid-cols-2 md:grid-cols-3 gap-10 text-sm md:text-[0.95rem]">
           <div>
-            <p className="font-medium uppercase mb-6">Shop</p>
+            <p className="font-medium uppercase mb-6">{tr('Shop', 'Tienda')}</p>
             <div className="space-y-3">
-              <button onClick={() => onNavigate?.('color')} className={linkClass}>Signature Luts</button>
-              <button onClick={() => onNavigate?.('home')} className={linkClass}>Other Products</button>
+              <button onClick={() => onNavigate?.('color')} className={linkClass}>{tr('Signature Luts', 'Signature Luts')}</button>
+              <button onClick={() => onNavigate?.('home')} className={linkClass}>{tr('Other Products', 'Otros productos')}</button>
             </div>
           </div>
           <div>
             <p className="font-medium uppercase mb-6">Legal</p>
             <div className="space-y-3">
-              <button className={linkClass}>Terms &amp; Conditions</button>
-              <button className={linkClass}>Refund Policy</button>
+              <button className={linkClass}>{tr('Terms & Conditions', 'Términos y condiciones')}</button>
+              <button className={linkClass}>{tr('Refund Policy', 'Política de reembolso')}</button>
             </div>
           </div>
         </div>
@@ -38,7 +40,7 @@ export function Footer({ fixed = false, onNavigate }: FooterProps) {
           <div className="flex items-center gap-2 text-white text-[11px] sm:text-xs font-medium whitespace-nowrap">
             <span>© LionnnLabs 2026</span>
             <span className="text-white/60">•</span>
-            <button className="hover:underline">TERMS AND CONDITIONS</button>
+            <button className="hover:underline">{tr('TERMS AND CONDITIONS', 'TÉRMINOS Y CONDICIONES')}</button>
           </div>
         </div>
 

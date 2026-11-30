@@ -8,6 +8,7 @@ export interface Product {
   previewUrl?: string;
   features?: string[];
   includes?: string[];
+  includesEs?: string[];
 }
 
 export interface CartItem {
