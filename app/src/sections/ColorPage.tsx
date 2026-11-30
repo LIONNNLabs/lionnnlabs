@@ -2,7 +2,7 @@ import { useLang, LanguageToggle } from '@/context/LanguageContext';
 import { useState, useRef, useEffect } from 'react';
 import { User, Lock } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { products, beforeAfterImages, chromaticReviews } from '@/data/products';
+import { products, beforeAfterImages, chromaticReviews, REVIEWS_ARE_SAMPLES } from '@/data/products';
 import { useCart } from '@/context/CartContext';
 
 interface BeforeAfterSliderProps {
@@ -152,6 +152,11 @@ function ReviewsCarousel() {
         </div>
         {arrow(1)}
       </div>
+      {REVIEWS_ARE_SAMPLES && (
+        <p className="text-center font-raleway text-[10px] tracking-[0.15em] uppercase text-black/40 mt-10">
+          {tr('Sample reviews', 'Reseñas de ejemplo')}
+        </p>
+      )}
     </section>
   );
 }

@@ -181,7 +181,16 @@ export const beforeAfterImages: BeforeAfterImage[] = [
   { id: '4', after: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?w=1400&q=80', alt: 'Camera' },
 ];
 
-// Reviews shown on the Powergrade page. Add only real customer reviews.
-// The section stays hidden while this list is empty; the arrows work once there are more than 3.
-export const chromaticReviews: { id: string; name: string; content: string }[] = [];
+// Reviews shown on the Powergrade page.
+// TEMPORARY: sample reviews for the design phase. They show a "Sample reviews" note on the page.
+// Replace them with real customer reviews and set REVIEWS_ARE_SAMPLES to false.
+export const REVIEWS_ARE_SAMPLES = true;
+export const chromaticReviews: { id: string; name: string; content: string }[] = [
+  { id: '1', name: 'Customer 01', content: 'The node tree is so clear. I finally understand what each step of my grade is doing.' },
+  { id: '2', name: 'Customer 02', content: 'The 2383 print LUT gives my footage that cinema feel in seconds. My go-to starting point now.' },
+  { id: '3', name: 'Customer 03', content: 'Works great with my Sony S-Log3 clips. The camera presets save me a lot of time.' },
+  { id: '4', name: 'Customer 04', content: 'Simple to install and easy to tweak. I love having full control over the final look.' },
+  { id: '5', name: 'Customer 05', content: 'The black & white option is beautiful. Great value for everything that comes inside.' },
+  { id: '6', name: 'Customer 06', content: 'Clean, organized and cinematic. It made color grading fun again.' },
+];
 
