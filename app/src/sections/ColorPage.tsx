@@ -203,7 +203,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
         {/* HERO CONTENT */}
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center">
           <motion.h1
-            className="font-chromatic text-[#F2CF45] text-6xl sm:text-7xl md:text-8xl lg:text-[7rem] leading-none uppercase"
+            className="font-chromatic text-[#F2CF45] text-5xl sm:text-6xl md:text-7xl lg:text-[6.25rem] leading-none uppercase"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -212,7 +212,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
           </motion.h1>
 
           <motion.p
-            className="font-raleway font-light text-white text-2xl md:text-[2.1rem] uppercase tracking-[0.02em] mt-3 md:mt-5"
+            className="font-raleway font-light text-white text-xl md:text-[1.9rem] uppercase tracking-[0.02em] mt-2 md:mt-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
@@ -225,7 +225,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
               const productsSection = document.getElementById('color-products');
               productsSection?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="font-raleway font-bold bg-black text-white text-xl md:text-[1.75rem] px-8 md:px-10 py-3 md:py-4 rounded-full mt-10 md:mt-12 hover:bg-[#F22206] transition-colors"
+            className="font-raleway font-bold bg-black text-white text-lg md:text-[1.65rem] px-7 md:px-9 py-2.5 md:py-3.5 rounded-full mt-8 md:mt-10 hover:bg-[#F22206] transition-colors"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -234,7 +234,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
           </motion.button>
 
           <motion.p
-            className="font-raleway font-light text-white text-base md:text-[1.35rem] leading-snug mt-12 md:mt-14 max-w-2xl"
+            className="font-raleway font-light text-white text-sm md:text-[1.2rem] leading-snug mt-8 md:mt-11 max-w-2xl"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.3 }}
