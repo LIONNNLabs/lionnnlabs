@@ -54,11 +54,11 @@ export const products: Product[] = [
   {
     id: 'color-powergrade',
     name: 'Chromatic Powergrade',
-    description: 'Our custom Davinci resolve powergrade made for even more control and customization over your final look.',
+    description: 'Our custom DaVinci Resolve Studio powergrade made for even more control and customization over your final look.',
     price: 59.00,
     category: 'color',
     image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&q=80',
-    features: ['DaVinci Resolve node tree', 'Full customization', 'Professional workflow'],
+    features: ['DaVinci Resolve Studio node tree', 'Full customization', 'Professional workflow'],
     includesEs: ['Chromatic PowerGrade (.drx + .dpx)', 'Presets de cámara (Sony, Canon, Panasonic, Fujifilm, DJI, Blackmagic, iPhone, Rec.709)', '4 LUTs de emulación de película (Kodak 2383, Fuji 3513DI, Kodak 250D, Agfa Scala B&N)', 'Video tutorial', 'Guía de instalación (PDF)'],
     includes: ['Chromatic PowerGrade (.drx + .dpx)', 'Camera Presets (Sony, Canon, Panasonic, Fujifilm, DJI, Blackmagic, iPhone, Rec.709)', '4 Film Print LUTs (Kodak 2383, Fuji 3513DI, Kodak 250D, Agfa Scala B&W)', 'Tutorial Video', 'Installation Guide (PDF)']
   },
@@ -158,12 +158,12 @@ export const colorFAQs: FAQ[] = [
   {
     id: '1',
     question: 'What is a PowerGrade?',
-    answer: 'A PowerGrade is a complete grading setup built for DaVinci Resolve. Instead of a locked look, you get the full node tree, so you can adjust color, contrast, grain and more to make the look your own. It works in both the free version and DaVinci Resolve Studio.'
+    answer: 'A PowerGrade is a complete grading setup built for DaVinci Resolve Studio. Instead of a locked look, you get the full node tree, so you can adjust color, contrast, grain and more to make the look your own. It works in both the free version and DaVinci Resolve Studio.'
   },
   {
     id: '2',
     question: 'What cameras does Chromatic work with?',
-    answer: 'Chromatic works with any camera. For optimal results, we recommend shooting in a LOG/RAW profile and using the correct Color Space Transform (CST) settings in DaVinci Resolve. To make things even easier, we\'ve created dedicated PowerGrades for popular camera profiles—including Blackmagic Gen 5, Sony S-Log3, DJI D-Log, Canon Log 3, Rec.709, RED Log3G10, and ARRI LogC3.'
+    answer: 'Chromatic works with any camera. For optimal results, we recommend shooting in a LOG/RAW profile and using the correct Color Space Transform (CST) settings in DaVinci Resolve Studio. To make things even easier, we\'ve created dedicated PowerGrades for popular camera profiles—including Blackmagic Gen 5, Sony S-Log3, DJI D-Log, Canon Log 3, Rec.709, RED Log3G10, and ARRI LogC3.'
   },
   {
     id: '3',

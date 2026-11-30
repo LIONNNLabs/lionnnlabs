@@ -319,7 +319,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            {tr('My custom Davinci Resolve Powergrade made', 'Mi Powergrade personalizado para DaVinci Resolve,')}
+            {tr('My custom DaVinci Resolve Studio Powergrade made', 'Mi Powergrade personalizado para DaVinci Resolve Studio,')}
             <br className="hidden md:block" />{' '}
             {tr('for even more control and customization over your final look.', 'creado para darte más control y personalización en tu look final.')}
           </motion.p>
@@ -337,8 +337,8 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
               </div>
               <p className="font-raleway font-light text-sm lg:text-[0.72rem] leading-snug text-center sm:text-justify sm:max-w-[15rem] sm:ml-auto">
                 {tr(
-                  'A complete, step-by-step node tree for DaVinci Resolve. From camera input to film print, every stage is labeled so you can shape your own look with full control.',
-                  'Un árbol de nodos completo, paso a paso, para DaVinci Resolve. Desde la entrada de cámara hasta la copia de película, cada etapa está etiquetada para que construyas tu propio look con total control.'
+                  'A complete, step-by-step node tree for DaVinci Resolve Studio. From camera input to film print, every stage is labeled so you can shape your own look with full control.',
+                  'Un árbol de nodos completo, paso a paso, para DaVinci Resolve Studio. Desde la entrada de cámara hasta la copia de película, cada etapa está etiquetada para que construyas tu propio look con total control.'
                 )}
               </p>
             </div>
