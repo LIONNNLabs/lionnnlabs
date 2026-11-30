@@ -40,7 +40,7 @@ export interface FAQ {
 
 export interface BeforeAfterImage {
   id: string;
-  before: string;
+  before?: string;
   after: string;
   alt: string;
 }

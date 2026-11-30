@@ -1,91 +1,133 @@
 import { useState, useRef, useEffect } from 'react';
-import { Play, User, Lock } from 'lucide-react';
+import { User, Lock } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { products, colorFAQs, beforeAfterImages } from '@/data/products';
+import { products, beforeAfterImages, chromaticReviews } from '@/data/products';
 import { useCart } from '@/context/CartContext';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
 
 interface BeforeAfterSliderProps {
-  before: string;
+  before?: string;
   after: string;
   alt: string;
 }
 
+// If there is no real "before" frame yet, a flat log-style version of the "after" image is shown.
+const LOG_LOOK_FILTER = 'saturate(0.35) contrast(0.62) brightness(1.12)';
+
 function BeforeAfterSlider({ before, after, alt }: BeforeAfterSliderProps) {
-  const [sliderPosition, setSliderPosition] = useState(50);
+  const [position, setPosition] = useState(27);
   const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const handleMove = (clientX: number) => {
+  const moveTo = (clientX: number) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
-    setSliderPosition(percentage);
-  };
-
-  const handleMouseDown = () => setIsDragging(true);
-  const handleMouseUp = () => setIsDragging(false);
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (isDragging) handleMove(e.clientX);
-  };
-  const handleTouchMove = (e: React.TouchEvent) => {
-    handleMove(e.touches[0].clientX);
+    setPosition(Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100)));
   };
 
   useEffect(() => {
-    const handleGlobalMouseUp = () => setIsDragging(false);
-    window.addEventListener('mouseup', handleGlobalMouseUp);
-    return () => window.removeEventListener('mouseup', handleGlobalMouseUp);
-  }, []);
+    if (!isDragging) return;
+    const onMove = (e: PointerEvent) => moveTo(e.clientX);
+    const onUp = () => setIsDragging(false);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+    };
+  }, [isDragging]);
 
   return (
     <div
       ref={containerRef}
-      className="relative aspect-video rounded-lg overflow-hidden cursor-ew-resize select-none"
-      onMouseDown={handleMouseDown}
-      onMouseUp={handleMouseUp}
-      onMouseMove={handleMouseMove}
-      onTouchStart={handleMouseDown}
-      onTouchEnd={handleMouseUp}
-      onTouchMove={handleTouchMove}
+      className="relative aspect-video rounded-xl md:rounded-2xl overflow-hidden cursor-ew-resize select-none touch-pan-y bg-neutral-800"
+      onPointerDown={(e) => {
+        setIsDragging(true);
+        moveTo(e.clientX);
+      }}
+      role="slider"
+      aria-label={`${alt}: before and after`}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(position)}
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowLeft') setPosition((p) => Math.max(0, p - 5));
+        if (e.key === 'ArrowRight') setPosition((p) => Math.min(100, p + 5));
+      }}
     >
-      <img
-        src={before}
-        alt={`${alt} before`}
-        className="absolute inset-0 w-full h-full object-cover"
-        draggable={false}
-      />
-      <div
-        className="absolute inset-0 overflow-hidden"
-        style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
-      >
+      {/* AFTER (full image) */}
+      <img src={after} alt={`${alt} after`} className="absolute inset-0 w-full h-full object-cover" draggable={false} />
+      {/* BEFORE (left side) */}
+      <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
         <img
-          src={after}
-          alt={`${alt} after`}
+          src={before ?? after}
+          alt={`${alt} before`}
           className="absolute inset-0 w-full h-full object-cover"
+          style={before ? undefined : { filter: LOG_LOOK_FILTER }}
           draggable={false}
         />
       </div>
-      <div className="absolute top-4 left-4 bg-black/60 text-white text-xs px-2 py-1 rounded font-medium">BEFORE</div>
-      <div className="absolute top-4 right-4 bg-black/60 text-white text-xs px-2 py-1 rounded font-medium">AFTER</div>
+      <span className="absolute top-3 left-3 md:top-4 md:left-4 font-raleway font-semibold text-white text-[10px] md:text-xs tracking-[0.15em] uppercase border-[1.5px] border-white rounded-md px-2.5 py-1 md:px-3 md:py-1.5 pointer-events-none">
+        Before
+      </span>
+      <span className="absolute top-3 right-3 md:top-4 md:right-4 font-raleway font-semibold text-white text-[10px] md:text-xs tracking-[0.15em] uppercase border-[1.5px] border-white rounded-md px-2.5 py-1 md:px-3 md:py-1.5 pointer-events-none">
+        After
+      </span>
       <div
-        className="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize shadow-lg"
-        style={{ left: `${sliderPosition}%`, transform: 'translateX(-50%)' }}
-      >
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center">
-          <div className="flex gap-1">
-            <div className="w-0.5 h-4 bg-neutral-400" />
-            <div className="w-0.5 h-4 bg-neutral-400" />
-          </div>
-        </div>
-      </div>
+        className="absolute top-0 bottom-0 w-[2px] bg-white pointer-events-none"
+        style={{ left: `${position}%`, transform: 'translateX(-50%)' }}
+      />
     </div>
+  );
+}
+
+function ReviewsCarousel() {
+  const [start, setStart] = useState(0);
+  const [perView, setPerView] = useState(3);
+
+  useEffect(() => {
+    const update = () => setPerView(window.innerWidth < 768 ? 1 : 3);
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  const total = chromaticReviews.length;
+  if (total === 0) return null;
+  const canSlide = total > perView;
+  const visible = Array.from({ length: Math.min(perView, total) }, (_, i) => chromaticReviews[(start + i) % total]);
+  const go = (dir: number) => setStart((s) => (s + dir + total) % total);
+
+  return (
+    <section className="bg-[#D2D2D2] py-16 md:py-24 px-4">
+      <div className="max-w-7xl mx-auto flex items-center gap-2 md:gap-8">
+        <button
+          onClick={() => go(-1)}
+          disabled={!canSlide}
+          aria-label="Previous review"
+          className="shrink-0 p-2 text-black disabled:opacity-20 hover:scale-110 transition-transform"
+        >
+          <svg width="28" height="34" viewBox="0 0 28 34" fill="currentColor"><path d="M0 17 L28 0 L28 34 Z" /></svg>
+        </button>
+        <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-10">
+          {visible.map((review) => (
+            <div key={review.id} className="text-center text-black font-raleway">
+              <p className="text-[11px] md:text-xs font-medium tracking-[0.08em] uppercase">{review.name}</p>
+              <p className="text-base md:text-lg tracking-[0.1em] mt-5" aria-label="5 stars">★★★★★</p>
+              <p className="text-[15px] md:text-[1.05rem] leading-relaxed mt-5 max-w-[17rem] mx-auto">{review.content}</p>
+            </div>
+          ))}
+        </div>
+        <button
+          onClick={() => go(1)}
+          disabled={!canSlide}
+          aria-label="Next review"
+          className="shrink-0 p-2 text-black disabled:opacity-20 hover:scale-110 transition-transform"
+        >
+          <svg width="28" height="34" viewBox="0 0 28 34" fill="currentColor"><path d="M28 17 L0 0 L0 34 Z" /></svg>
+        </button>
+      </div>
+    </section>
   );
 }
 
@@ -94,6 +136,8 @@ interface ColorPageProps {
 }
 
 const VIMEO_VIDEO_ID = '718346512';
+// Vimeo ID of the "How to use" tutorial. Leave empty until the video is ready.
+const TUTORIAL_VIMEO_ID = '';
 
 const navItems = [
   { id: 'color', label: 'POWERGRADE' },
@@ -101,8 +145,15 @@ const navItems = [
 ];
 
 export function ColorPage({ onNavigate }: ColorPageProps) {
-  const { addToCart, totalItems, setIsCartOpen } = useCart();
+  const { buyNow, totalItems, setIsCartOpen } = useCart();
   const powergrade = products.find(p => p.id === 'color-powergrade')!;
+  const [playTutorial, setPlayTutorial] = useState(false);
+  const [tutorialSoon, setTutorialSoon] = useState(false);
+
+  const handleBuyNow = () => {
+    buyNow(powergrade);
+    onNavigate?.('checkout');
+  };
 
   return (
     <>
@@ -221,10 +272,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
           </motion.p>
 
           <motion.button
-            onClick={() => {
-              const productsSection = document.getElementById('color-products');
-              productsSection?.scrollIntoView({ behavior: 'smooth' });
-            }}
+            onClick={handleBuyNow}
             className="font-raleway font-bold bg-black text-white text-base md:text-[1.55rem] px-6 md:px-[2.2rem] py-2.5 md:py-[0.95rem] rounded-full mt-10 md:mt-[4.25rem] hover:bg-[#F2CF45] hover:text-black transition-colors"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -246,101 +294,124 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
         </div>
       </div>
 
-      {/* Product Info Section */}
-      <section className="py-16 px-4 max-w-3xl mx-auto">
-        <div className="text-center">
-          <h3 className="text-2xl font-bold text-white mb-4">{powergrade.name}</h3>
-          <p className="text-neutral-400 mb-8">{powergrade.description}</p>
-          <div className="flex justify-center">
-            <div className="grid grid-cols-3 gap-2">
-              {['CST IN', 'EXPOSURE', 'WB', 'FILM LOOK', 'PRINT', 'GRAIN'].map((label, i) => (
-                <div key={i} className="w-20 h-12 bg-neutral-900 border border-neutral-800 rounded flex items-center justify-center">
-                  <span className="text-[10px] text-white">{label}</span>
-                </div>
-              ))}
+      {/* NODE TREE + FILM PRINT LUTS */}
+      <section className="bg-[#D2D2D2] text-black px-5 md:px-10 pt-20 md:pt-28 pb-6 md:pb-8">
+        <div className="max-w-[86rem] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20">
+          <div>
+            <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] items-center gap-6 sm:gap-10">
+              <div className="text-center">
+                <h2 className="font-chromatic uppercase text-[2.4rem] leading-none">Chromatic</h2>
+                <p className="font-raleway font-light uppercase text-lg mt-1">Powergrade</p>
+              </div>
+              <p className="font-raleway font-light text-sm leading-snug text-center sm:text-justify">
+                A complete, step-by-step node tree for DaVinci Resolve. From camera input to film print, every stage is
+                labeled so you can shape your own look with full control.
+              </p>
             </div>
+            <img
+              src="/images/chromatic-node-tree.png"
+              alt="Chromatic Powergrade node tree"
+              className="w-full mt-10 md:mt-14"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] items-center gap-6 sm:gap-10">
+              <h2 className="font-raleway text-[1.75rem] leading-none text-center sm:min-w-[11.5rem]">
+                <span className="font-bold">Film</span>
+                <span className="font-light">Print</span> <span className="font-bold">LUTs</span>
+              </h2>
+              <p className="font-raleway font-light text-sm leading-snug text-center sm:text-justify">
+                Four film emulation LUTs to finish your grade. Switch between classic Kodak and Fuji print stocks, a
+                natural daylight negative, or a black &amp; white slide film, all inside the same Powergrade.
+              </p>
+            </div>
+            <img
+              src="/images/filmprint-luts-nodes.png"
+              alt="Film Print LUTs nodes"
+              className="w-full mt-10 md:mt-14"
+              loading="lazy"
+            />
           </div>
         </div>
       </section>
 
-      {/* Before/After Gallery */}
-      <section className="py-16 px-4 max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-6">
+      {/* BEFORE / AFTER */}
+      <section className="bg-[#D2D2D2] px-5 md:px-10 py-10 md:py-16">
+        <div className="max-w-[82rem] mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
           {beforeAfterImages.map((image) => (
-            <BeforeAfterSlider
-              key={image.id}
-              before={image.before}
-              after={image.after}
-              alt={image.alt}
-            />
+            <BeforeAfterSlider key={image.id} before={image.before} after={image.after} alt={image.alt} />
           ))}
         </div>
       </section>
 
-      {/* Products Section */}
-      <section id="color-products" className="py-16 px-4 max-w-xl mx-auto">
-        <div className="product-card bg-neutral-900 border border-neutral-800 rounded-lg overflow-hidden">
-          <div className="relative h-56">
-            <img src={powergrade.image} alt={powergrade.name} className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
-            <div className="absolute top-4 left-4">
-              <span className="bg-lion-red text-white text-xs px-2 py-1 rounded">DaVinci Resolve</span>
+      {/* BUY BANNER */}
+      <section id="color-products" className="bg-[#D2D2D2] px-4 md:px-10 py-10 md:py-16">
+        <div
+          className="relative max-w-[112rem] mx-auto rounded-[2.5rem] md:rounded-[5.5rem] overflow-hidden text-white"
+          style={{
+            background:
+              'repeating-linear-gradient(90deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0.18) 38px, rgba(255,170,60,0.10) 70px, rgba(0,0,0,0) 110px), radial-gradient(120% 140% at 30% 0%, #C9650F 0%, #A2400A 38%, #5A1C04 70%, #1A0702 100%)',
+          }}
+        >
+          <div className="absolute inset-0 backdrop-blur-[2px] pointer-events-none" />
+          <div className="relative grid grid-cols-1 lg:grid-cols-4 items-center justify-items-center gap-8 lg:gap-6 px-6 md:px-16 py-14 md:py-20 text-center">
+            <div>
+              <p className="font-chromatic uppercase text-5xl xl:text-[3.6rem] leading-none">Chromatic</p>
+              <p className="font-raleway font-light uppercase text-xl xl:text-[1.6rem] mt-2">Powergrade</p>
             </div>
-            <div className="absolute bottom-4 left-4 right-4">
-              <h3 className="text-white font-bold text-xl">{powergrade.name}</h3>
-            </div>
-          </div>
-          <div className="p-6">
-            <ul className="text-neutral-300 text-sm space-y-1 mb-6">
-              {powergrade.includes?.map((item, i) => (
-                <li key={i}>• {item}</li>
-              ))}
-            </ul>
-            <p className="text-white font-bold text-3xl mb-4 text-center">${powergrade.price.toFixed(2)}</p>
+            <p className="font-chromatic text-6xl xl:text-[4.4rem] leading-none">$&nbsp;{powergrade.price.toFixed(0)}</p>
             <button
-              onClick={() => addToCart(powergrade)}
-              className="bg-lion-red text-white px-8 py-3 rounded-lg font-medium hover:bg-lion-red-dark transition-colors w-full"
+              onClick={handleBuyNow}
+              className="font-raleway font-bold bg-black text-white text-2xl xl:text-[2.3rem] px-8 xl:px-10 py-4 xl:py-6 rounded-[1.75rem] hover:bg-[#F2CF45] hover:text-black transition-colors leading-none"
             >
               BUY NOW
             </button>
+            <div className="font-raleway text-sm xl:text-[0.95rem] leading-snug max-w-[26rem]">
+              <p className="font-bold uppercase">Includes:</p>
+              {powergrade.includes?.map((item) => (
+                <p key={item} className="font-light">{item}</p>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Tutorial Video Section */}
-      <section className="py-16 px-4 max-w-4xl mx-auto">
-        <div className="relative aspect-video bg-black rounded-lg overflow-hidden">
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 md:gap-8 px-4">
-            <h3 className="text-white text-center leading-tight">
-              <span className="font-raleway font-light uppercase tracking-[0.2em] text-sm md:text-lg block mb-1 md:mb-2">How To Use</span>
-              <span className="font-chromatic text-[#F2CF45] uppercase text-4xl md:text-7xl block">Chromatic</span>
-            </h3>
-            <button className="w-14 h-14 md:w-20 md:h-20 bg-white/90 rounded-full flex items-center justify-center hover:bg-white transition-colors" aria-label="Play tutorial">
-              <Play className="w-6 h-6 md:w-8 md:h-8 text-black ml-1" />
-            </button>
-          </div>
+      {/* HOW TO USE */}
+      <section className="bg-[#D2D2D2] px-4 md:px-10 py-10 md:py-16">
+        <div className="relative max-w-[95rem] mx-auto aspect-[4/5] sm:aspect-video bg-black rounded-3xl md:rounded-[2rem] overflow-hidden text-white">
+          {playTutorial && TUTORIAL_VIMEO_ID ? (
+            <iframe
+              src={`https://player.vimeo.com/video/${TUTORIAL_VIMEO_ID}?autoplay=1&title=0&byline=0&portrait=0`}
+              className="absolute inset-0 w-full h-full"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowFullScreen
+              title="How to use Chromatic"
+            />
+          ) : (
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+              <h3 className="font-raleway font-bold uppercase text-3xl md:text-5xl">How To Use</h3>
+              <button
+                onClick={() => (TUTORIAL_VIMEO_ID ? setPlayTutorial(true) : setTutorialSoon(true))}
+                aria-label="Play tutorial"
+                className="mt-10 md:mt-20 w-24 h-[5.4rem] md:w-36 md:h-32 bg-white rounded-xl flex items-center justify-center hover:bg-[#F2CF45] transition-colors"
+              >
+                <svg viewBox="0 0 24 24" className="w-10 h-10 md:w-16 md:h-16 ml-1" fill="black">
+                  <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" />
+                </svg>
+              </button>
+              <p className={`font-raleway font-light text-sm mt-4 h-5 transition-opacity ${tutorialSoon ? 'opacity-80' : 'opacity-0'}`}>
+                Tutorial coming soon
+              </p>
+              <p className="font-chromatic uppercase text-4xl md:text-[3.4rem] leading-none mt-8 md:mt-14">Chromatic</p>
+              <p className="font-raleway font-light uppercase text-lg md:text-[1.6rem] mt-2">Powergrade</p>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="py-16 px-4 max-w-3xl mx-auto">
-        <h2 className="text-center mb-8">
-          <span className="font-sketchy text-lion-red text-xl block">FREQUENTLY ASKED</span>
-          <span className="text-white text-3xl font-bold">Questions</span>
-        </h2>
-        <Accordion type="single" collapsible className="space-y-2">
-          {colorFAQs.map((faq) => (
-            <AccordionItem key={faq.id} value={faq.id} className="border-b border-neutral-800">
-              <AccordionTrigger className="text-white font-semibold text-left hover:no-underline py-4">
-                {faq.question}
-              </AccordionTrigger>
-              <AccordionContent className="text-neutral-400 pb-4">
-                {faq.answer}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </section>
+      {/* REVIEWS */}
+      <ReviewsCarousel />
     </>
   );
 }

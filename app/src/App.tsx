@@ -42,7 +42,7 @@ function AppContent() {
       </main>
 
       {/* Footer - Only show on non-checkout pages */}
-      {currentPage !== 'checkout' && <Footer fixed={currentPage === 'home'} />}
+      {currentPage !== 'checkout' && <Footer fixed={currentPage === 'home'} onNavigate={handleNavigate} />}
 
       {/* Cart Sidebar */}
       <CartSidebar onCheckout={() => { setIsCartOpen(false); handleNavigate('checkout'); }} />

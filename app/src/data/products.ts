@@ -55,11 +55,11 @@ export const products: Product[] = [
     id: 'color-powergrade',
     name: 'Chromatic Powergrade',
     description: 'Our custom Davinci resolve powergrade made for even more control and customization over your final look.',
-    price: 129.00,
+    price: 59.00,
     category: 'color',
     image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&q=80',
     features: ['DaVinci Resolve node tree', 'Full customization', 'Professional workflow'],
-    includes: ['Chromatic PowerGrade (.dpx + .drx)', 'Tutorial Video', 'Full Grading Walkthrough', 'Example Grading Clips', 'Installation Guide (PDF)', 'Exclusive Color Settings Guide (PDF)', 'Monitoring LUTs']
+    includes: ['Chromatic PowerGrade (.drx + .dpx)', 'Camera Presets (Sony, Canon, Panasonic, Fujifilm, DJI, Blackmagic, iPhone, Rec.709)', '4 Film Print LUTs (Kodak 2383, Fuji 3513DI, Kodak 250D, Agfa Scala B&W)', 'Tutorial Video', 'Installation Guide (PDF)']
   },
   {
     id: 'scribble-pack',
@@ -171,29 +171,16 @@ export const colorFAQs: FAQ[] = [
   }
 ];
 
+// Before/after frames for the Powergrade page.
+// "after" = graded frame. "before" = the same frame in LOG (optional: without it, a flat log-style preview is generated).
 export const beforeAfterImages: BeforeAfterImage[] = [
-  {
-    id: '1',
-    before: 'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=800&q=80',
-    after: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&q=80',
-    alt: 'Artist painting'
-  },
-  {
-    id: '2',
-    before: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',
-    after: 'https://images.unsplash.com/photo-1511376777868-611b54f68947?w=800&q=80',
-    alt: 'Mountain landscape'
-  },
-  {
-    id: '3',
-    before: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800&q=80',
-    after: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=800&q=80',
-    alt: 'Flower closeup'
-  },
-  {
-    id: '4',
-    before: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=80',
-    after: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?w=800&q=80',
-    alt: 'Camera vintage'
-  }
+  { id: '1', after: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=1400&q=80', alt: 'Painting' },
+  { id: '2', after: 'https://images.unsplash.com/photo-1511376777868-611b54f68947?w=1400&q=80', alt: 'Landscape' },
+  { id: '3', after: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1400&q=80', alt: 'Flower' },
+  { id: '4', after: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?w=1400&q=80', alt: 'Camera' },
 ];
+
+// Reviews shown on the Powergrade page. Add only real customer reviews.
+// The section stays hidden while this list is empty; the arrows work once there are more than 3.
+export const chromaticReviews: { id: string; name: string; content: string }[] = [];
+

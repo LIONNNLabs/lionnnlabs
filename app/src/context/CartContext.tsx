@@ -4,6 +4,7 @@ import type { Product, CartItem } from '@/types';
 interface CartContextType {
   items: CartItem[];
   addToCart: (product: Product) => void;
+  buyNow: (product: Product) => void;
   removeFromCart: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
@@ -32,6 +33,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       return [...prev, { product, quantity: 1 }];
     });
     setIsCartOpen(true);
+  }, []);
+
+  // Puts the product in the cart (once) without opening the cart, ready for checkout.
+  const buyNow = useCallback((product: Product) => {
+    setItems(prev => (prev.some(item => item.product.id === product.id) ? prev : [...prev, { product, quantity: 1 }]));
+    setIsCartOpen(false);
   }, []);
 
   const removeFromCart = useCallback((productId: string) => {
@@ -65,6 +72,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       value={{
         items,
         addToCart,
+        buyNow,
         removeFromCart,
         updateQuantity,
         clearCart,
