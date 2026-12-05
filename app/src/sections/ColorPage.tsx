@@ -180,7 +180,6 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
 
   const handleBuyNow = () => {
     buyNow(powergrade);
-    onNavigate?.('checkout');
   };
 
   return (

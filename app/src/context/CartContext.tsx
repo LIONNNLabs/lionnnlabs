@@ -35,10 +35,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setIsCartOpen(true);
   }, []);
 
-  // Puts the product in the cart (once) without opening the cart, ready for checkout.
   const buyNow = useCallback((product: Product) => {
+    // Agrega el producto (sin duplicarlo) y abre el carrito lateral para seguir comprando
     setItems(prev => (prev.some(item => item.product.id === product.id) ? prev : [...prev, { product, quantity: 1 }]));
-    setIsCartOpen(false);
+    setIsCartOpen(true);
   }, []);
 
   const removeFromCart = useCallback((productId: string) => {
