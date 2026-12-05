@@ -12,7 +12,8 @@ export function FramedPage({ children, className = '' }: { children: React.React
         className={`relative min-h-[calc(100vh-1.25rem)] md:min-h-[calc(100vh-4rem)] w-full rounded-[18px] md:rounded-[28px] overflow-hidden text-[#111] ${className}`}
         style={{ background: FRAME_PANEL }}
       >
-        {children}
+        <div className="panel-grain" aria-hidden="true" />
+        <div className="relative z-[1]">{children}</div>
       </div>
     </div>
   );

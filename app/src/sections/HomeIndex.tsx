@@ -79,8 +79,9 @@ export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }
         className="relative h-full w-full rounded-[18px] md:rounded-[28px] overflow-hidden flex"
         style={{ background: PANEL, color: INK }}
       >
+        <div className="panel-grain" aria-hidden="true" />
         {/* Riel izquierdo */}
-        <aside className="hidden md:flex flex-col items-center justify-between w-32 shrink-0 py-9">
+        <aside className="relative z-[1] hidden md:flex flex-col items-center justify-between w-32 shrink-0 py-9">
           <span
             className="font-index text-[10.5px] font-medium tracking-[0.18em] uppercase"
             style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
@@ -98,7 +99,7 @@ export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }
           </div>
         </aside>
 
-        <div className="relative flex-1 min-w-0 flex flex-col">
+        <div className="relative z-[1] flex-1 min-w-0 flex flex-col">
           {/* Barra superior */}
           <div className="flex items-center justify-between md:justify-end gap-5 px-5 md:px-9 pt-5 md:pt-8 font-index text-[11px] font-medium tracking-[0.18em] uppercase">
             <img src="/logo.png" alt="LIONNN LABS" className="md:hidden h-10 w-auto brightness-0" />
