@@ -12,8 +12,8 @@ import { ContactPage } from '@/sections/ContactPage';
 import { HomeIndex } from '@/sections/HomeIndex';
 import { ReelPage } from '@/sections/ReelPage';
 
-// Prueba de la home nueva: lionnnlabs.com/?v2
-const HOME_V2 = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('v2');
+// Home oficial = índice tipográfico (HomeIndex). La anterior (tambor) sigue en lionnnlabs.com/?v1
+const HOME_V2 = !(typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('v1'));
 import './App.css';
 
 type Page = 'home' | 'sfx' | 'color' | 'checkout' | 'terms' | 'contact' | 'reel';
