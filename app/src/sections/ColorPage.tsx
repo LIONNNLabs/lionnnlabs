@@ -124,7 +124,7 @@ function ReviewsCarousel() {
   );
 
   return (
-    <section className="bg-[#D2D2D2] py-16 md:py-24 px-2 md:px-4">
+    <section className="bg-[#D2D2D2] bg-grain py-16 md:py-24 px-2 md:px-4">
       <div className="max-w-7xl mx-auto flex items-center gap-1 md:gap-6">
         {arrow(-1)}
         <div
@@ -304,7 +304,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
       </div>
 
       {/* NODE TREE + FILM PRINT LUTS */}
-      <section className="bg-[#D2D2D2] text-black px-5 md:px-10 pt-20 md:pt-36 pb-6 md:pb-12">
+      <section className="bg-[#D2D2D2] bg-grain text-black px-5 md:px-10 pt-20 md:pt-36 pb-6 md:pb-12">
         <div className="max-w-[75rem] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-x-[13rem]">
           <div>
             <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] items-center gap-6 sm:gap-10">
@@ -350,7 +350,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
       </section>
 
       {/* BEFORE / AFTER */}
-      <section className="bg-[#D2D2D2] px-5 md:px-10 py-10 md:py-16">
+      <section className="bg-[#D2D2D2] bg-grain px-5 md:px-10 py-10 md:py-16">
         <div className="max-w-[82rem] mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
           {beforeAfterImages.map((image) => (
             <BeforeAfterSlider key={image.id} before={image.before} after={image.after} alt={image.alt} />
@@ -359,7 +359,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
       </section>
 
       {/* BUY BANNER */}
-      <section id="color-products" className="bg-[#D2D2D2] px-4 md:px-10 py-10 md:py-16">
+      <section id="color-products" className="bg-[#D2D2D2] bg-grain px-4 md:px-10 py-10 md:py-16">
         <div
           className="relative max-w-[112rem] mx-auto rounded-[2.5rem] md:rounded-[5.5rem] overflow-hidden text-white"
           style={{
@@ -391,7 +391,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
       </section>
 
       {/* HOW TO USE */}
-      <section className="bg-[#D2D2D2] px-4 md:px-10 py-10 md:py-16">
+      <section className="bg-[#D2D2D2] bg-grain px-4 md:px-10 py-10 md:py-16">
         <div className="relative max-w-[95rem] mx-auto aspect-[4/5] sm:aspect-video bg-black rounded-3xl md:rounded-[2rem] overflow-hidden text-white">
           {playTutorial && TUTORIAL_VIMEO_ID ? (
             <iframe
