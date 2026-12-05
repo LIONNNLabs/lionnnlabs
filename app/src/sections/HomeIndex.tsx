@@ -15,6 +15,8 @@ type Target = 'color' | 'sfx' | 'contact' | 'reel';
 
 const OUTER = '#0B0B0B';
 const PANEL = '#D5D3D0';
+// Prueba: fondo de foto en el panel (lionnnlabs.com/?fondo)
+const BG_PHOTO = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('fondo') ? '/images/home/fondo-verde.webp' : '';
 const INK = '#111111';
 const MUTED = '#9A9894';
 const RED = '#DA3A2A';
@@ -51,7 +53,7 @@ export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }
     if (!labelEl || !panel) { onNavigate(page); return; }
     busy.current = true;
     const radius = parseFloat(getComputedStyle(panelRef.current!).borderTopLeftRadius) || 24;
-    portalThroughWord(labelEl, () => onNavigate(page), undefined, { outer: OUTER, panel: PANEL, inset: panel.left, radius });
+    portalThroughWord(labelEl, () => onNavigate(page), undefined, { outer: OUTER, panel: PANEL, inset: panel.left, radius, image: BG_PHOTO || undefined });
   };
 
   const Sup = ({ kind }: { kind: Item['sup'] }) => {
@@ -77,7 +79,7 @@ export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }
       <div
         ref={panelRef}
         className="relative h-full w-full rounded-[18px] md:rounded-[28px] overflow-hidden flex"
-        style={{ background: PANEL, color: INK }}
+        style={{ background: BG_PHOTO ? `${PANEL} url(${BG_PHOTO}) center / cover no-repeat` : PANEL, color: INK }}
       >
         <div className="panel-grain" aria-hidden="true" />
         {/* Riel izquierdo */}

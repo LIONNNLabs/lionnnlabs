@@ -34,7 +34,7 @@ function auraEllipses(w: number, h: number) {
 const easeInOut = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
 
 /** Fondo plano con marco: un color exterior y un panel redondeado adentro. */
-export type FramedScene = { outer: string; panel: string; inset: number; radius: number };
+export type FramedScene = { outer: string; panel: string; inset: number; radius: number; image?: string };
 
 export function portalThroughWord(wordEl: HTMLElement, swap: () => void, duration = 1700, framed?: FramedScene) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -102,6 +102,11 @@ export function portalThroughWord(wordEl: HTMLElement, swap: () => void, duratio
   if (framed) {
     el('rect', { x: -BIG, y: -BIG, width: 2 * BIG, height: 2 * BIG, fill: framed.outer }, scene);
     el('rect', { x: framed.inset, y: framed.inset, width: w - 2 * framed.inset, height: h - 2 * framed.inset, rx: framed.radius, fill: framed.panel }, scene);
+    if (framed.image) {
+      const clip = el('clipPath', { id: 'lnl-panel-clip' }, defs);
+      el('rect', { x: framed.inset, y: framed.inset, width: w - 2 * framed.inset, height: h - 2 * framed.inset, rx: framed.radius }, clip);
+      el('image', { href: framed.image, x: framed.inset, y: framed.inset, width: w - 2 * framed.inset, height: h - 2 * framed.inset, preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#lnl-panel-clip)' }, scene);
+    }
   } else {
     el('rect', { x: -BIG, y: -BIG, width: 2 * BIG, height: 2 * BIG, fill: CREAM }, scene);
     auraEllipses(w, h).forEach((e, i) => {
