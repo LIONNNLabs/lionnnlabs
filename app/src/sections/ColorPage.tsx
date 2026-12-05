@@ -5,6 +5,7 @@ import { User, Lock } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { products, beforeAfterImages, chromaticReviews, REVIEWS_ARE_SAMPLES } from '@/data/products';
 import { useCart } from '@/context/CartContext';
+import { CHROMATIC_TREE_SVG, FILMPRINT_LUTS_SVG, STAGE_COLORS } from '@/lib/nodeDiagrams';
 
 interface BeforeAfterSliderProps {
   before?: string;
@@ -304,8 +305,8 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
       </div>
 
       {/* NODE TREE + FILM PRINT LUTS */}
-      <section className="bg-[#D2D2D2] bg-grain text-black px-5 md:px-10 pt-20 md:pt-36 pb-6 md:pb-12">
-        <div className="max-w-[75rem] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-x-[13rem]">
+      <section className="bg-[#D2D2D2] bg-grain text-black px-5 md:px-10 xl:px-14 pt-20 md:pt-36 pb-6 md:pb-12">
+        <div className="max-w-[118rem] mx-auto grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-16 lg:gap-x-16 xl:gap-x-24">
           <div>
             <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] items-center gap-6 sm:gap-10">
               <div className="text-center">
@@ -319,12 +320,26 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
                 )}
               </p>
             </div>
-            <img
-              src="/images/chromatic-node-tree.png"
-              alt="Chromatic Powergrade node tree"
-              className="w-full mt-10 md:mt-11"
-              loading="lazy"
-            />
+            <div className="overflow-x-auto -mx-5 px-5 lg:mx-0 lg:px-0 mt-10 md:mt-12">
+              <svg
+                viewBox="0 0 1200 400"
+                role="img"
+                aria-label="Chromatic Powergrade node tree"
+                className="w-full min-w-[40rem] lg:min-w-0 h-auto font-raleway fill-[#111]"
+                dangerouslySetInnerHTML={{ __html: CHROMATIC_TREE_SVG }}
+              />
+            </div>
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-4 font-raleway text-xs">
+              {[
+                tr('Input', 'Entrada'), tr('Balance', 'Balance'), tr('Color', 'Color'),
+                tr('Contrast', 'Contraste'), tr('Film', 'Película'), tr('Finish', 'Acabado'),
+              ].map((label, i) => (
+                <span key={i} className="inline-flex items-center gap-2">
+                  <span className="w-3.5 h-2 rounded-full" style={{ background: STAGE_COLORS[i] }} />
+                  {label}
+                </span>
+              ))}
+            </div>
           </div>
           <div>
             <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] items-center gap-6 sm:gap-10">
@@ -339,11 +354,12 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
                 )}
               </p>
             </div>
-            <img
-              src="/images/filmprint-luts-nodes.png"
-              alt="Film Print LUTs nodes"
-              className="w-full mt-10 md:mt-11"
-              loading="lazy"
+            <svg
+              viewBox="0 0 900 370"
+              role="img"
+              aria-label="Film Print LUTs nodes"
+              className="w-full max-w-[56rem] mx-auto block h-auto mt-10 md:mt-12 font-raleway fill-[#111]"
+              dangerouslySetInnerHTML={{ __html: FILMPRINT_LUTS_SVG }}
             />
           </div>
         </div>
