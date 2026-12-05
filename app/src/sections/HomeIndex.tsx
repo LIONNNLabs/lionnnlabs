@@ -15,8 +15,12 @@ type Target = 'color' | 'sfx' | 'contact' | 'reel';
 
 const OUTER = '#0B0B0B';
 const PANEL = '#D5D3D0';
-// Prueba: fondo de foto en el panel (lionnnlabs.com/?fondo)
-const BG_PHOTO = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('fondo') ? '/images/home/fondo-verde.webp' : '';
+// Prueba: fondo de foto en el panel. lionnnlabs.com/?fondo (verde) o ?fondo=2 (jirafas)
+const FONDOS: Record<string, string> = { '': '/images/home/fondo-verde.webp', '1': '/images/home/fondo-verde.webp', '2': '/images/home/fondo-jirafas.webp' };
+const FONDO_Q = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('fondo') : null;
+const BG_PHOTO = FONDO_Q !== null ? FONDOS[FONDO_Q] ?? FONDOS[''] : '';
+// Encuadre en pantallas angostas (celular): jirafas hacia la derecha para que se vea la grande
+const BG_POS = FONDO_Q === '2' ? '83% center' : 'center';
 const INK = '#111111';
 const MUTED = '#9A9894';
 const RED = '#DA3A2A';
@@ -79,7 +83,7 @@ export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }
       <div
         ref={panelRef}
         className="relative h-full w-full rounded-[18px] md:rounded-[28px] overflow-hidden flex"
-        style={{ background: BG_PHOTO ? `${PANEL} url(${BG_PHOTO}) center / cover no-repeat` : PANEL, color: INK }}
+        style={{ background: BG_PHOTO ? `${PANEL} url(${BG_PHOTO}) ${BG_POS} / cover no-repeat` : PANEL, color: INK }}
       >
         <div className={`panel-grain ${BG_PHOTO ? 'panel-grain-photo' : ''}`} aria-hidden="true" />
         {/* Riel izquierdo */}
