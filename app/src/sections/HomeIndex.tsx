@@ -15,10 +15,15 @@ type Target = 'color' | 'sfx' | 'contact' | 'reel';
 
 const OUTER = '#0B0B0B';
 const PANEL = '#D5D3D0';
-// Prueba: fondo de foto en el panel. lionnnlabs.com/?fondo (verde) o ?fondo=2 (jirafas)
-const FONDOS: Record<string, string> = { '': '/images/home/fondo-verde.webp', '1': '/images/home/fondo-verde.webp', '2': '/images/home/fondo-jirafas.webp' };
-const FONDO_Q = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('fondo') : null;
-const BG_PHOTO = FONDO_Q !== null ? FONDOS[FONDO_Q] ?? FONDOS[''] : '';
+// Fondo del panel de la home: atardecer (oficial). Pruebas: ?fondo=1 (verde), ?fondo=2 (jirafas), ?fondo=gris (sin foto)
+const FONDOS: Record<string, string> = {
+  '': '/images/home/fondo-atardecer.webp',
+  '1': '/images/home/fondo-verde.webp',
+  '2': '/images/home/fondo-jirafas.webp',
+  gris: '',
+};
+const FONDO_Q = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('fondo') ?? '' : '';
+const BG_PHOTO = FONDO_Q in FONDOS ? FONDOS[FONDO_Q] : FONDOS[''];
 // Encuadre en pantallas angostas (celular): jirafas hacia la derecha para que se vea la grande
 const BG_POS = FONDO_Q === '2' ? '83% center' : 'center';
 const INK = '#111111';
