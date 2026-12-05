@@ -42,7 +42,8 @@ function AppContent() {
 
   // Botón atrás/adelante del navegador
   useEffect(() => {
-    if (GO) window.history.replaceState({ page: START }, '', PATHS[START]);
+    // idx = cuántas páginas de la web hay antes en el historial (para el botón VOLVER)
+    window.history.replaceState({ page: START, idx: 0 }, '', GO ? PATHS[START] : window.location.href);
     const onPop = () => { setCurrentPage(pageFromPath(window.location.pathname)); window.scrollTo({ top: 0 }); };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -53,7 +54,7 @@ function AppContent() {
     const [page, anchor] = target.split('#');
     setCurrentPage(page as Page);
     const url = (PATHS[page as Page] ?? '/') + window.location.search.replace(/[?&]go=[^&]*/, '').replace(/^&/, '?') + (anchor ? `#${anchor}` : '');
-    if (url !== window.location.pathname + window.location.search + window.location.hash) window.history.pushState({ page }, '', url);
+    if (url !== window.location.pathname + window.location.search + window.location.hash) window.history.pushState({ page, idx: (window.history.state?.idx ?? 0) + 1 }, '', url);
     if (anchor) {
       setTimeout(() => {
         const el = document.getElementById(anchor);
