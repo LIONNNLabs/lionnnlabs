@@ -380,10 +380,11 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
           className="relative max-w-[112rem] mx-auto rounded-[2.5rem] md:rounded-[5.5rem] overflow-hidden text-white"
           style={{
             background:
-              'repeating-linear-gradient(90deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0.18) 38px, rgba(255,170,60,0.10) 70px, rgba(0,0,0,0) 110px), radial-gradient(120% 140% at 30% 0%, #C9650F 0%, #A2400A 38%, #5A1C04 70%, #1A0702 100%)',
+              'linear-gradient(180deg, rgba(6,16,26,0.42) 0%, rgba(6,16,26,0.32) 45%, rgba(6,16,26,0.5) 100%), #1d3b52 url(/images/chromatic-banner-nevado.webp) center 40% / cover no-repeat',
+            textShadow: '0 1px 14px rgba(0,0,0,0.45)',
           }}
         >
-          <div className="absolute inset-0 backdrop-blur-[2px] pointer-events-none" />
+          <div className="panel-grain panel-grain-photo" />
           <div className="relative grid grid-cols-1 lg:grid-cols-4 items-center justify-items-center gap-8 lg:gap-6 px-6 md:px-16 py-14 md:py-20 text-center">
             <div>
               <p className="font-chromatic uppercase text-5xl xl:text-[3.6rem] leading-none">Chromatic</p>
