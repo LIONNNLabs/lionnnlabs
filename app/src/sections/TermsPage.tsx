@@ -175,7 +175,7 @@ export function TermsPage({ onNavigate }: TermsPageProps) {
           <p className="mt-2 text-white/80 text-sm">
             {tr('Write to us and we’ll reply as soon as we can.', 'Escríbenos y te responderemos lo antes posible.')}
           </p>
-          <a href={`mailto:${EMAIL}`} className="mt-4 inline-block text-[#F2CF45] underline underline-offset-4">{EMAIL}</a>
+          <a href={`mailto:${EMAIL}`} className="mt-4 inline-block text-[#F6C74D] underline underline-offset-4">{EMAIL}</a>
         </div>
       </main>
     </FramedPage>

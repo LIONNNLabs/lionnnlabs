@@ -264,7 +264,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
         {/* HERO CONTENT */}
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 md:pt-[1.6rem] text-center">
           <motion.h1
-            className="font-chromatic text-[#F2CF45] text-5xl sm:text-6xl md:text-7xl lg:text-[6.25rem] leading-none uppercase"
+            className="font-chromatic text-[#F6C74D] text-5xl sm:text-6xl md:text-7xl lg:text-[6.25rem] leading-none uppercase"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -283,7 +283,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
 
           <motion.button
             onClick={handleBuyNow}
-            className="font-raleway font-bold bg-black text-white text-base md:text-[1.55rem] px-6 md:px-[2.2rem] py-2.5 md:py-[0.95rem] rounded-full mt-10 md:mt-[4.25rem] hover:bg-[#F2CF45] hover:text-black transition-colors"
+            className="font-raleway font-bold bg-black text-white text-base md:text-[1.55rem] px-6 md:px-[2.2rem] py-2.5 md:py-[0.95rem] rounded-full mt-10 md:mt-[4.25rem] hover:bg-[#F6C74D] hover:text-black transition-colors"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -392,7 +392,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
             <p className="font-chromatic text-6xl xl:text-[4.4rem] leading-none">$&nbsp;{powergrade.price.toFixed(0)}</p>
             <button
               onClick={handleBuyNow}
-              className="font-raleway font-bold bg-black text-white text-2xl xl:text-[2.3rem] px-8 xl:px-10 py-4 xl:py-6 rounded-[1.75rem] hover:bg-[#F2CF45] hover:text-black transition-colors leading-none"
+              className="font-raleway font-bold bg-black text-white text-2xl xl:text-[2.3rem] px-8 xl:px-10 py-4 xl:py-6 rounded-[1.75rem] hover:bg-[#F6C74D] hover:text-black transition-colors leading-none"
             >
               {tr('BUY NOW', 'COMPRAR')}
             </button>
@@ -423,7 +423,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
               <button
                 onClick={() => (TUTORIAL_VIMEO_ID ? setPlayTutorial(true) : setTutorialSoon(true))}
                 aria-label="Play tutorial"
-                className="mt-10 md:mt-20 w-24 h-[5.4rem] md:w-36 md:h-32 bg-white rounded-xl flex items-center justify-center hover:bg-[#F2CF45] transition-colors"
+                className="mt-10 md:mt-20 w-24 h-[5.4rem] md:w-36 md:h-32 bg-white rounded-xl flex items-center justify-center hover:bg-[#F6C74D] transition-colors"
               >
                 <svg viewBox="0 0 24 24" className="w-10 h-10 md:w-16 md:h-16 ml-1" fill="black">
                   <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" />
