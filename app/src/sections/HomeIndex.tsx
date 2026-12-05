@@ -28,7 +28,6 @@ const BG_PHOTO = FONDO_Q in FONDOS ? FONDOS[FONDO_Q] : FONDOS[''];
 const BG_POS = FONDO_Q === '2' ? '83% center' : 'center';
 const INK = '#111111';
 const MUTED = '#9A9894';
-const RED = '#DA3A2A';
 
 type Item = {
   key: string;
@@ -38,13 +37,14 @@ type Item = {
   href?: string;
   soon?: boolean;
   sup: 'price' | 'soon' | 'play' | 'at';
+  color: string; // color al pasar el mouse (con grano)
 };
 
 const ITEMS: Item[] = [
-  { key: 'color', label: 'POWERGRADE', page: 'color', sup: 'price' },
-  { key: 'sfx', label: 'SOUND FX', page: 'sfx', soon: true, sup: 'soon' },
-  { key: 'reel', label: 'REEL DIRECTOR', page: 'reel', sup: 'play' },
-  { key: 'contact', label: 'CONTACT', labelEs: 'CONTACTO', page: 'contact', sup: 'at' },
+  { key: 'color', label: 'POWERGRADE', page: 'color', sup: 'price', color: '#F6C74D' },
+  { key: 'sfx', label: 'SOUND FX', page: 'sfx', soon: true, sup: 'soon', color: '#255BEC' },
+  { key: 'reel', label: 'REEL DIRECTOR', page: 'reel', sup: 'play', color: '#B49DF8' },
+  { key: 'contact', label: 'CONTACT', labelEs: 'CONTACTO', page: 'contact', sup: 'at', color: '#EA6E38' },
 ];
 
 export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }) {
@@ -131,7 +131,7 @@ export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }
             <ul className="flex flex-col">
               {ITEMS.map((it) => {
                 const dim = hover !== null && hover !== it.key;
-                const hot = hover === it.key && !it.soon;
+                const hot = hover === it.key;
                 return (
                   <li key={it.key}>
                     <button
@@ -142,7 +142,8 @@ export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }
                       className={`min-w-0 min-h-0 flex items-start gap-[0.12em] text-left font-index font-medium uppercase leading-[0.86] tracking-[-0.045em] ${it.soon ? 'cursor-default' : 'cursor-pointer'}`}
                       style={{
                         fontSize: 'clamp(2.6rem, 8.2vw, 9.5rem)',
-                        color: hot ? RED : dim ? MUTED : INK,
+                        color: hot ? it.color : dim ? MUTED : INK,
+                        ['--gc' as string]: it.color,
                         transition: 'color .3s ease',
                         WebkitTapHighlightColor: 'transparent',
                       }}
