@@ -1,3 +1,4 @@
+import { FramedPage } from '@/components/FramedPage';
 import { SiteMenu } from '@/components/SiteMenu';
 import { useState } from 'react';
 import { useLang, LanguageToggle } from '@/context/LanguageContext';
@@ -16,7 +17,7 @@ interface ContactPageProps {
 const TO = 'support@lionnnlabs.com';
 const ENDPOINT = `https://formsubmit.co/ajax/${TO}`;
 
-const INK = '#14182B';
+const INK = '#111111';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -56,15 +57,11 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
   };
 
   const field =
-    'w-full bg-white/55 backdrop-blur-sm border border-[#14182B]/15 rounded-xl px-4 py-3.5 text-[15px] placeholder:text-[#14182B]/40 outline-none focus:border-[#14182B]/60 focus:bg-white/75 transition';
+    'w-full bg-white/55 backdrop-blur-sm border border-[#111111]/15 rounded-xl px-4 py-3.5 text-[15px] placeholder:text-[#111111]/40 outline-none focus:border-[#111111]/60 focus:bg-white/75 transition';
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-[#ECE8DF] font-raleway" style={{ color: INK }}>
-      {/* Mismo fondo que la home */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <div className="home-aura absolute -inset-[10%]" />
-        <div className="home-grain absolute -inset-[50%]" />
-      </div>
+    <FramedPage className="font-raleway">
+      <div style={{ color: INK }}>
 
       <header className="relative z-10 flex items-center justify-between gap-4 py-5 px-5 md:px-8">
         <button onClick={() => onNavigate('home')} className="min-w-0 min-h-0" aria-label="LionnnLabs home">
@@ -90,14 +87,14 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             )}
           </p>
           <p className="mt-8 text-[11px] tracking-[0.25em] uppercase opacity-60">{tr('Or email us at', 'O escríbenos a')}</p>
-          <a href={`mailto:${TO}`} className="mt-2 inline-block text-lg underline underline-offset-4 decoration-[#14182B]/30 hover:decoration-[#14182B]">
+          <a href={`mailto:${TO}`} className="mt-2 inline-block text-lg underline underline-offset-4 decoration-[#111111]/30 hover:decoration-[#111111]">
             {TO}
           </a>
         </div>
 
         <div className="min-w-0">
           {status === 'sent' ? (
-            <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-8 md:p-10 border border-[#14182B]/10">
+            <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-8 md:p-10 border border-[#111111]/10">
               <p className="font-wheel font-bold text-3xl">{tr('Message sent', 'Mensaje enviado')}</p>
               <p className="mt-3 leading-relaxed">
                 {tr('Thanks for writing. We’ll reply to your email soon.', 'Gracias por escribir. Te responderemos a tu correo pronto.')}
@@ -138,7 +135,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="mt-2 justify-self-start bg-[#14182B] text-[#F2EEE6] rounded-full px-8 py-3.5 text-sm font-semibold tracking-[0.12em] uppercase hover:bg-[#2A3160] disabled:opacity-60 transition-colors"
+                className="mt-2 justify-self-start bg-[#111111] text-[#F2EEE6] rounded-full px-8 py-3.5 text-sm font-semibold tracking-[0.12em] uppercase hover:bg-[#333] disabled:opacity-60 transition-colors"
               >
                 {status === 'sending' ? tr('Sending…', 'Enviando…') : tr('Send message', 'Enviar mensaje')}
               </button>
@@ -146,6 +143,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
           )}
         </div>
       </main>
-    </section>
+      </div>
+    </FramedPage>
   );
 }

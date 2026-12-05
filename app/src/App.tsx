@@ -94,7 +94,7 @@ function AppContent() {
       </main>
 
       {/* Footer - Only show on non-checkout pages */}
-      {currentPage !== 'checkout' && currentPage !== 'contact' && currentPage !== 'reel' && !(HOME_V2 && currentPage === 'home') && <Footer fixed={currentPage === 'home'} onNavigate={handleNavigate} />}
+      {currentPage !== 'checkout' && currentPage !== 'contact' && currentPage !== 'reel' && currentPage !== 'terms' && !(HOME_V2 && currentPage === 'home') && <Footer fixed={currentPage === 'home'} onNavigate={handleNavigate} />}
 
       {/* Cart Sidebar */}
       <CartSidebar onCheckout={() => { setIsCartOpen(false); handleNavigate('checkout'); }} />

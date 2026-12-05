@@ -1,3 +1,4 @@
+import { FramedPage } from '@/components/FramedPage';
 import { SiteMenu } from '@/components/SiteMenu';
 import { useLang, LanguageToggle } from '@/context/LanguageContext';
 import { BackButton } from '@/components/BackButton';
@@ -120,7 +121,7 @@ export function TermsPage({ onNavigate }: TermsPageProps) {
   const L = (o: { en: string; es: string }) => (lang === 'es' ? o.es : o.en);
 
   return (
-    <div className="bg-[#D2D2D2] text-neutral-950 font-raleway min-h-screen">
+    <FramedPage className="text-neutral-950 font-raleway">
       <header className="relative flex items-center justify-between px-5 md:px-11 py-5">
         <button onClick={() => onNavigate('home')} className="min-w-0 min-h-0" aria-label="LionnnLabs home">
           <img src="/logo.png" alt="LIONNN LABS" className="h-6 md:h-7 w-auto brightness-0" />
@@ -177,6 +178,6 @@ export function TermsPage({ onNavigate }: TermsPageProps) {
           <a href={`mailto:${EMAIL}`} className="mt-4 inline-block text-[#F2CF45] underline underline-offset-4">{EMAIL}</a>
         </div>
       </main>
-    </div>
+    </FramedPage>
   );
 }

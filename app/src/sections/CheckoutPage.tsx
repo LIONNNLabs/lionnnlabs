@@ -1,3 +1,4 @@
+import { FramedPage } from '@/components/FramedPage';
 import { SiteMenu } from '@/components/SiteMenu';
 import { useLang, LanguageToggle } from '@/context/LanguageContext';
 import { BackButton } from '@/components/BackButton';
@@ -34,7 +35,7 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-white text-neutral-950 pt-12 md:pt-24 pb-12">
+    <FramedPage className="text-neutral-950 pt-10 md:pt-16 pb-12">
       <div className="max-w-6xl mx-auto px-4">
         {/* Logo */}
         <div className="relative flex justify-center mb-8">
@@ -286,6 +287,6 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
           </div>
         </div>
       </div>
-    </div>
+    </FramedPage>
   );
 }
