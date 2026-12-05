@@ -3,7 +3,7 @@ import { useCart } from '@/context/CartContext';
 import { useEffect, useRef, useState } from 'react';
 import { portalThroughWord } from '@/lib/wordPortal';
 
-type PageId = 'sfx' | 'color' | 'contact';
+type PageId = 'sfx' | 'color' | 'contact' | 'reel';
 
 interface HeroSectionProps {
   onNavigate: (page: PageId) => void;
@@ -36,7 +36,7 @@ const ITEMS: Item[] = [
     placeholder: 'radial-gradient(120% 90% at 70% 40%,#4a4846,#1b1a19 60%,#080808)' },
   { key: 'sfx', label: 'Sound FX', page: 'sfx', soon: true, img: '',
     placeholder: 'radial-gradient(110% 80% at 65% 35%,#55524f,#1f1e1d 55%,#080808)' },
-  { key: 'reel', label: 'Reel Director', href: '/reel/', newTab: true, img: '',
+  { key: 'reel', label: 'Reel Director', page: 'reel', img: '',
     placeholder: 'linear-gradient(160deg,#403e3c,#161515 60%,#080808)' },
   { key: 'contact', label: 'Contact', labelEs: 'Contacto', page: 'contact', img: '',
     placeholder: 'radial-gradient(90% 120% at 60% 80%,#4d4b48,#1c1b1a 55%,#080808)' },

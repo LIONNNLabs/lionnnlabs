@@ -11,7 +11,7 @@ import { portalThroughWord } from '@/lib/wordPortal';
  * Clic: la cámara entra por la palabra (wordPortal) hacia la página.
  */
 
-type Target = 'color' | 'sfx' | 'contact';
+type Target = 'color' | 'sfx' | 'contact' | 'reel';
 
 const OUTER = '#0B0B0B';
 const PANEL = '#D5D3D0';
@@ -31,7 +31,7 @@ type Item = {
 const ITEMS: Item[] = [
   { key: 'color', label: 'POWERGRADE', page: 'color', sup: 'price' },
   { key: 'sfx', label: 'SOUND FX', page: 'sfx', soon: true, sup: 'soon' },
-  { key: 'reel', label: 'REEL DIRECTOR', href: '/reel/', sup: 'play' },
+  { key: 'reel', label: 'REEL DIRECTOR', page: 'reel', sup: 'play' },
   { key: 'contact', label: 'CONTACT', labelEs: 'CONTACTO', page: 'contact', sup: 'at' },
 ];
 
@@ -50,7 +50,7 @@ export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }
     if (!labelEl || !panel) { onNavigate(page); return; }
     busy.current = true;
     const radius = parseFloat(getComputedStyle(panelRef.current!).borderTopLeftRadius) || 24;
-    portalThroughWord(labelEl, () => onNavigate(page), 2400, { outer: OUTER, panel: PANEL, inset: panel.left, radius });
+    portalThroughWord(labelEl, () => onNavigate(page), undefined, { outer: OUTER, panel: PANEL, inset: panel.left, radius });
   };
 
   const Sup = ({ kind }: { kind: Item['sup'] }) => {

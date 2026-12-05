@@ -10,15 +10,20 @@ import { CheckoutPage } from '@/sections/CheckoutPage';
 import { TermsPage } from '@/sections/TermsPage';
 import { ContactPage } from '@/sections/ContactPage';
 import { HomeIndex } from '@/sections/HomeIndex';
+import { ReelPage } from '@/sections/ReelPage';
 
 // Prueba de la home nueva: lionnnlabs.com/?v2
 const HOME_V2 = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('v2');
 import './App.css';
 
-type Page = 'home' | 'sfx' | 'color' | 'checkout' | 'terms' | 'contact';
+type Page = 'home' | 'sfx' | 'color' | 'checkout' | 'terms' | 'contact' | 'reel';
+
+// Enlace directo a una sección: lionnnlabs.com/?go=reel
+const GO = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('go') : null;
+const START: Page = GO === 'reel' || GO === 'contact' || GO === 'terms' || GO === 'color' ? GO : 'home';
 
 function AppContent() {
-  const [currentPage, setCurrentPage] = useState<Page>('home');
+  const [currentPage, setCurrentPage] = useState<Page>(START);
   const { setIsCartOpen } = useCart();
 
   const handleNavigate = (target: string) => {
@@ -49,6 +54,8 @@ function AppContent() {
         return <ContactPage onNavigate={handleNavigate} />;
       case 'terms':
         return <TermsPage onNavigate={handleNavigate} />;
+      case 'reel':
+        return <ReelPage onNavigate={handleNavigate} />;
       default:
         return <HeroSection onNavigate={handleNavigate} />;
     }
@@ -61,10 +68,8 @@ function AppContent() {
         {renderPage()}
       </main>
 
-      {/* X para volver al menú en todas las secciones */}
-
       {/* Footer - Only show on non-checkout pages */}
-      {currentPage !== 'checkout' && currentPage !== 'contact' && !(HOME_V2 && currentPage === 'home') && <Footer fixed={currentPage === 'home'} onNavigate={handleNavigate} />}
+      {currentPage !== 'checkout' && currentPage !== 'contact' && currentPage !== 'reel' && !(HOME_V2 && currentPage === 'home') && <Footer fixed={currentPage === 'home'} onNavigate={handleNavigate} />}
 
       {/* Cart Sidebar */}
       <CartSidebar onCheckout={() => { setIsCartOpen(false); handleNavigate('checkout'); }} />

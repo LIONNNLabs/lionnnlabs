@@ -36,7 +36,7 @@ const easeInOut = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
 /** Fondo plano con marco: un color exterior y un panel redondeado adentro. */
 export type FramedScene = { outer: string; panel: string; inset: number; radius: number };
 
-export function portalThroughWord(wordEl: HTMLElement, swap: () => void, duration = 2400, framed?: FramedScene) {
+export function portalThroughWord(wordEl: HTMLElement, swap: () => void, duration = 1700, framed?: FramedScene) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const textNode = Array.from(wordEl.childNodes).find((n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim());
   if (reduce || !textNode) { swap(); return; }
