@@ -17,6 +17,7 @@ const OUTER = '#0B0B0B';
 const PANEL = '#D5D3D0';
 const INK = '#111111';
 const MUTED = '#9A9894';
+const RED = '#E44F34';
 
 type Item = {
   key: string;
@@ -54,7 +55,7 @@ export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }
   };
 
   const Sup = ({ kind }: { kind: Item['sup'] }) => {
-    if (kind === 'price') return <span className="font-index-serif text-[0.42em] leading-none">$59</span>;
+    if (kind === 'price') return null; // sin precios en la home
     if (kind === 'soon')
       return (
         <span className="font-index text-[max(9px,0.16em)] leading-none tracking-[0.02em] font-medium uppercase mt-[0.35em]">
@@ -79,14 +80,14 @@ export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }
         style={{ background: PANEL, color: INK }}
       >
         {/* Riel izquierdo */}
-        <aside className="hidden md:flex flex-col items-center justify-between w-24 shrink-0 py-9">
+        <aside className="hidden md:flex flex-col items-center justify-between w-32 shrink-0 py-9">
           <span
             className="font-index text-[10.5px] font-medium tracking-[0.18em] uppercase"
             style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
           >
-            LionnnLabs · {tr('Tools for filmmakers', 'Herramientas para cineastas')}
+            LionnnLabs · {tr('Tools for filmmakers', 'Herramientas para filmmakers')}
           </span>
-          <img src="/logo.png" alt="" className="w-11 brightness-0 opacity-80" aria-hidden="true" />
+          <img src="/logo.png" alt="" className="w-[5.5rem] brightness-0 opacity-80" aria-hidden="true" />
           <div className="flex flex-col items-center gap-4">
             <a href="https://www.instagram.com/_lionnn_____/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:opacity-60 transition-opacity">
               <Instagram className="w-4 h-4" />
@@ -100,7 +101,7 @@ export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }
         <div className="relative flex-1 min-w-0 flex flex-col">
           {/* Barra superior */}
           <div className="flex items-center justify-between md:justify-end gap-5 px-5 md:px-9 pt-5 md:pt-8 font-index text-[11px] font-medium tracking-[0.18em] uppercase">
-            <img src="/logo.png" alt="LIONNN LABS" className="md:hidden h-5 w-auto brightness-0" />
+            <img src="/logo.png" alt="LIONNN LABS" className="md:hidden h-10 w-auto brightness-0" />
             <div className="flex items-center gap-5">
               <LanguageToggle dark />
               <button onClick={() => setIsCartOpen(true)} className="min-w-0 min-h-0 uppercase tracking-[0.18em] hover:opacity-60 transition-opacity">
@@ -118,6 +119,7 @@ export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }
             <ul className="flex flex-col">
               {ITEMS.map((it) => {
                 const dim = hover !== null && hover !== it.key;
+                const hot = hover === it.key && !it.soon;
                 return (
                   <li key={it.key}>
                     <button
@@ -128,12 +130,21 @@ export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }
                       className={`min-w-0 min-h-0 flex items-start gap-[0.12em] text-left font-index font-medium uppercase leading-[0.86] tracking-[-0.045em] ${it.soon ? 'cursor-default' : 'cursor-pointer'}`}
                       style={{
                         fontSize: 'clamp(2.6rem, 8.2vw, 9.5rem)',
-                        color: dim ? MUTED : INK,
+                        color: hot ? RED : dim ? MUTED : INK,
                         transition: 'color .3s ease',
                         WebkitTapHighlightColor: 'transparent',
                       }}
                     >
-                      <span data-label>{it.labelEs ? tr(it.label, it.labelEs) : it.label}</span>
+                      <span
+                        data-label
+                        style={{
+                          textDecorationLine: 'underline',
+                          textDecorationThickness: '0.045em',
+                          textUnderlineOffset: '0.09em',
+                          textDecorationColor: hot ? RED : 'transparent',
+                          transition: 'text-decoration-color .3s ease',
+                        }}
+                      >{it.labelEs ? tr(it.label, it.labelEs) : it.label}</span>
                       <span className="tracking-normal normal-case flex">
                         <Sup kind={it.sup} />
                       </span>
