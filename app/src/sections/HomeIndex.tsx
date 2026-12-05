@@ -17,7 +17,7 @@ const OUTER = '#0B0B0B';
 const PANEL = '#D5D3D0';
 const INK = '#111111';
 const MUTED = '#9A9894';
-const RED = '#E44F34';
+const RED = '#DA3A2A';
 
 type Item = {
   key: string;
@@ -135,17 +135,18 @@ export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }
                         WebkitTapHighlightColor: 'transparent',
                       }}
                     >
-                      <span
-                        data-label
-                        style={{
-                          // Subrayado que se dibuja de izquierda a derecha (y se borra al salir)
-                          backgroundImage: `linear-gradient(${RED}, ${RED})`,
-                          backgroundRepeat: 'no-repeat',
-                          backgroundPosition: '0 100%',
-                          backgroundSize: `${hot ? 100 : 0}% 0.045em`,
-                          transition: hot ? 'background-size .55s cubic-bezier(.65,0,.35,1)' : 'background-size .3s ease',
-                        }}
-                      >{it.labelEs ? tr(it.label, it.labelEs) : it.label}</span>
+                      <span data-label className={`relative ${hot ? 'grain-red' : ''}`}>
+                        {it.labelEs ? tr(it.label, it.labelEs) : it.label}
+                        {/* Subrayado que se dibuja de izquierda a derecha (y se borra al salir) */}
+                        <span
+                          aria-hidden="true"
+                          className="grain-red-fill absolute left-0 right-0 bottom-[-0.02em] h-[0.045em] origin-left pointer-events-none"
+                          style={{
+                            transform: `scaleX(${hot ? 1 : 0})`,
+                            transition: hot ? 'transform .55s cubic-bezier(.65,0,.35,1)' : 'transform .3s ease',
+                          }}
+                        />
+                      </span>
                       <span className="tracking-normal normal-case flex">
                         <Sup kind={it.sup} />
                       </span>
