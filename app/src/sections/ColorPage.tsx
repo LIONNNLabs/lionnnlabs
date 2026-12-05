@@ -1,5 +1,6 @@
 import { SiteMenu } from '@/components/SiteMenu';
 import { ChromaticFAQ } from '@/components/ChromaticFAQ';
+import { ReviewForm } from '@/components/ReviewForm';
 import { useLang, LanguageToggle } from '@/context/LanguageContext';
 import { useState, useRef, useEffect } from 'react';
 import { User, Lock } from 'lucide-react';
@@ -147,7 +148,9 @@ function ReviewsCarousel() {
                 style={{ width: `${100 / perView}%` }}
               >
                 <p className="text-[11px] md:text-xs font-medium tracking-[0.08em] uppercase">{review.name}</p>
-                <p className="text-base md:text-lg tracking-[0.1em] mt-5" aria-label="5 stars">★★★★★</p>
+                <p className="text-base md:text-lg tracking-[0.1em] mt-5" aria-label={`${review.rating ?? 5} stars`}>
+                  {'★'.repeat(review.rating ?? 5)}<span className="opacity-25">{'★'.repeat(5 - (review.rating ?? 5))}</span>
+                </p>
                 <p className="text-[15px] md:text-[1.05rem] leading-relaxed mt-5 max-w-[17rem] mx-auto">{review.content}</p>
               </div>
             ))}
@@ -443,6 +446,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
 
       {/* REVIEWS */}
       <ReviewsCarousel />
+      <ReviewForm hasReviews={chromaticReviews.length > 0} />
 
       {/* FAQ */}
       <ChromaticFAQ />
