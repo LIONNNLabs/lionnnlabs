@@ -1,3 +1,4 @@
+import { SiteMenu } from '@/components/SiteMenu';
 import { useState } from 'react';
 import { useLang, LanguageToggle } from '@/context/LanguageContext';
 import { BackButton } from '@/components/BackButton';
@@ -73,7 +74,9 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
           <LanguageToggle dark />
           <BackButton onClick={() => onNavigate('home')} />
         </div>
+              <SiteMenu current="contact" onNavigate={onNavigate} dark className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" />
       </header>
+      <SiteMenu current="contact" onNavigate={onNavigate} dark className="lg:hidden relative z-10 px-5 pb-2" />
 
       <main className="relative z-10 px-5 md:px-8 pt-8 md:pt-16 pb-20 grid md:grid-cols-[1fr_1.1fr] gap-12 md:gap-16 max-w-[72rem] mx-auto items-start">
         <div className="min-w-0">

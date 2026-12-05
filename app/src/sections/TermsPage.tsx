@@ -1,3 +1,4 @@
+import { SiteMenu } from '@/components/SiteMenu';
 import { useLang, LanguageToggle } from '@/context/LanguageContext';
 import { BackButton } from '@/components/BackButton';
 
@@ -120,7 +121,7 @@ export function TermsPage({ onNavigate }: TermsPageProps) {
 
   return (
     <div className="bg-[#D2D2D2] text-neutral-950 font-raleway min-h-screen">
-      <header className="flex items-center justify-between px-5 md:px-11 py-5">
+      <header className="relative flex items-center justify-between px-5 md:px-11 py-5">
         <button onClick={() => onNavigate('home')} className="min-w-0 min-h-0" aria-label="LionnnLabs home">
           <img src="/logo.png" alt="LIONNN LABS" className="h-6 md:h-7 w-auto brightness-0" />
         </button>
@@ -128,7 +129,9 @@ export function TermsPage({ onNavigate }: TermsPageProps) {
           <LanguageToggle dark />
           <BackButton onClick={() => onNavigate('home')} />
         </div>
+              <SiteMenu current="terms" onNavigate={onNavigate} dark className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" />
       </header>
+      <SiteMenu current="terms" onNavigate={onNavigate} dark className="lg:hidden relative z-10 px-5 pb-2" />
 
       <main className="px-5 md:px-11 pt-10 md:pt-16 pb-24 max-w-[60rem] mx-auto">
         <p className="text-[11px] tracking-[0.25em] uppercase text-neutral-600">

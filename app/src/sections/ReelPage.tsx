@@ -1,3 +1,4 @@
+import { SiteMenu } from '@/components/SiteMenu';
 import { useLang, LanguageToggle } from '@/context/LanguageContext';
 import { BackButton } from '@/components/BackButton';
 
@@ -11,7 +12,7 @@ export function ReelPage({ onNavigate }: { onNavigate: (page: string) => void })
   const { tr } = useLang();
   return (
     <section className="min-h-screen w-full bg-[#050505] text-[#F2EEE6] font-raleway flex flex-col">
-      <header className="flex items-center justify-between gap-4 py-5 px-5 md:px-8">
+      <header className="relative flex items-center justify-between gap-4 py-5 px-5 md:px-8">
         <button onClick={() => onNavigate('home')} className="min-w-0 min-h-0" aria-label="LionnnLabs home">
           <img src="/logo.png" alt="LIONNN LABS" className="h-5 md:h-7 w-auto brightness-0 invert opacity-95" />
         </button>
@@ -19,7 +20,9 @@ export function ReelPage({ onNavigate }: { onNavigate: (page: string) => void })
           <LanguageToggle />
           <BackButton onClick={() => onNavigate('home')} />
         </div>
+              <SiteMenu current="reel" onNavigate={onNavigate} className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" />
       </header>
+      <SiteMenu current="reel" onNavigate={onNavigate} className="lg:hidden relative z-10 px-5 pb-2" />
       <main className="flex-1 w-[min(1200px,calc(100%-32px))] mx-auto mt-[4vh] mb-[8vh]">
         <h1 className="font-wheel font-bold tracking-[-0.02em] leading-none text-[clamp(2.4rem,6vw,5rem)] mb-[0.5em]">Reel Director</h1>
         <div className="relative w-full aspect-video bg-[#111] overflow-hidden">

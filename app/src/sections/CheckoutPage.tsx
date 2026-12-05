@@ -1,3 +1,4 @@
+import { SiteMenu } from '@/components/SiteMenu';
 import { useLang, LanguageToggle } from '@/context/LanguageContext';
 import { BackButton } from '@/components/BackButton';
 import { useState } from 'react';
@@ -47,6 +48,8 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
             />
           </button>
         </div>
+
+        <SiteMenu onNavigate={onNavigate} dark className="-mt-3 mb-8" />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Left Column - Form */}

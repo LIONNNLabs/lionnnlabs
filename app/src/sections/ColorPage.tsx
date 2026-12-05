@@ -1,3 +1,4 @@
+import { SiteMenu } from '@/components/SiteMenu';
 import { useLang, LanguageToggle } from '@/context/LanguageContext';
 import { useState, useRef, useEffect } from 'react';
 import { User, Lock } from 'lucide-react';
@@ -169,10 +170,6 @@ const VIMEO_VIDEO_ID = '718346512';
 // Vimeo ID of the "How to use" tutorial. Leave empty until the video is ready.
 const TUTORIAL_VIMEO_ID = '';
 
-const navItems = [
-  { id: 'color', label: 'POWERGRADE', labelEs: 'POWERGRADE' },
-  { id: 'sfx', label: 'SFX · SOON', labelEs: 'SFX · PRONTO' },
-];
 
 export function ColorPage({ onNavigate }: ColorPageProps) {
   const { buyNow, totalItems, setIsCartOpen } = useCart();
@@ -214,31 +211,12 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
 
         {/* TRANSPARENT FLOATING NAVIGATION */}
         <motion.nav
-          className="absolute top-16 lg:top-0 left-0 right-0 z-30 flex items-center justify-center gap-6 lg:gap-12 py-4 lg:py-8"
+          className="absolute top-16 lg:top-0 left-0 right-0 z-30 px-4 py-4 lg:py-8"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
         >
-          {navItems.map((item, index) => (
-            <div key={item.id} className="flex items-center">
-              {item.id === 'sfx' ? (
-                <span className="relative text-white/30 tracking-[0.2em] md:tracking-[0.25em] text-xs md:text-sm font-light uppercase cursor-not-allowed select-none whitespace-nowrap">
-                  {tr(item.label, item.labelEs)}
-                </span>
-              ) : (
-                <button
-                  onClick={() => onNavigate?.(item.id)}
-                  className="group relative text-white/80 hover:text-white transition-all duration-500 tracking-[0.2em] md:tracking-[0.25em] text-xs md:text-sm font-light uppercase whitespace-nowrap"
-                >
-                  {tr(item.label, item.labelEs)}
-                  <span className="absolute inset-0 -m-3 bg-white/0 rounded-full blur-lg transition-all duration-500 group-hover:bg-white/10" />
-                </button>
-              )}
-              {index < navItems.length - 1 && (
-                <span className="text-white/40 select-none ml-6 lg:ml-12">•</span>
-              )}
-            </div>
-          ))}
+          <SiteMenu current="color" onNavigate={onNavigate} />
         </motion.nav>
 
         {/* Right Actions - Cart & Login */}
