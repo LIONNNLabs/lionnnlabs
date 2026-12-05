@@ -380,7 +380,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
           className="relative max-w-[112rem] mx-auto rounded-[2.5rem] md:rounded-[5.5rem] overflow-hidden text-white"
           style={{
             background:
-              'linear-gradient(180deg, rgba(6,16,26,0.42) 0%, rgba(6,16,26,0.32) 45%, rgba(6,16,26,0.5) 100%), #1d3b52 url(/images/chromatic-banner-nevado.webp) center 40% / cover no-repeat',
+              'linear-gradient(180deg, rgba(6,16,26,0.42) 0%, rgba(6,16,26,0.32) 45%, rgba(6,16,26,0.5) 100%), #1d3b52 url(/images/chromatic-banner-nevado.webp) center top / cover no-repeat',
             textShadow: '0 1px 14px rgba(0,0,0,0.45)',
           }}
         >
