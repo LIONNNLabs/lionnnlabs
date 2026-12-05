@@ -1,4 +1,5 @@
 import { SiteMenu } from '@/components/SiteMenu';
+import { ChromaticFAQ } from '@/components/ChromaticFAQ';
 import { useLang, LanguageToggle } from '@/context/LanguageContext';
 import { useState, useRef, useEffect } from 'react';
 import { User, Lock } from 'lucide-react';
@@ -442,6 +443,9 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
 
       {/* REVIEWS */}
       <ReviewsCarousel />
+
+      {/* FAQ */}
+      <ChromaticFAQ />
     </>
   );
 }
