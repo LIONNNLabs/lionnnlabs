@@ -37,7 +37,7 @@ export function SiteMenu({
             <button
               onClick={() => onNavigate?.(it.id)}
               aria-current={current === it.id ? 'page' : undefined}
-              className={`min-w-0 min-h-0 uppercase transition-colors duration-300 ${current === it.id ? `${on} font-normal` : off}`}
+              className={`relative min-w-0 min-h-0 uppercase transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:right-[0.2em] after:-bottom-1 after:h-px after:bg-current after:origin-left after:scale-x-0 hover:after:scale-x-100 focus-visible:after:scale-x-100 after:transition-transform after:duration-300 ${current === it.id ? `${on} font-normal` : off}`}
             >
               {tr(it.en, it.es)}
             </button>
