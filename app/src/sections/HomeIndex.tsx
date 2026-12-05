@@ -91,7 +91,7 @@ export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }
             <a href="https://www.instagram.com/_lionnn_____/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:opacity-60 transition-opacity">
               <Instagram className="w-4 h-4" />
             </a>
-            <a href="mailto:info@lionnnlabs.com" aria-label="Email" className="hover:opacity-60 transition-opacity">
+            <a href="mailto:support@lionnnlabs.com" aria-label="Email" className="hover:opacity-60 transition-opacity">
               <Mail className="w-4 h-4" />
             </a>
           </div>
@@ -149,7 +149,7 @@ export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }
             <button onClick={() => onNavigate('terms')} className="min-w-0 min-h-0 uppercase">{tr('Terms', 'Términos')}</button>
             <div className="flex items-center gap-4">
               <a href="https://www.instagram.com/_lionnn_____/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="min-w-0 min-h-0"><Instagram className="w-4 h-4" /></a>
-              <a href="mailto:info@lionnnlabs.com" aria-label="Email" className="min-w-0 min-h-0"><Mail className="w-4 h-4" /></a>
+              <a href="mailto:support@lionnnlabs.com" aria-label="Email" className="min-w-0 min-h-0"><Mail className="w-4 h-4" /></a>
             </div>
           </div>
           <button

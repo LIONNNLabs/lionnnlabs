@@ -9,11 +9,11 @@ interface ContactPageProps {
 
 /*
  * Página de contacto. El formulario se envía con FormSubmit
- * (formsubmit.co), que reenvía el mensaje a info@lionnnlabs.com.
+ * (formsubmit.co), que reenvía el mensaje a support@lionnnlabs.com.
  * La primera vez FormSubmit manda un correo de activación a esa
  * dirección: hay que abrirlo y confirmar una sola vez.
  */
-const TO = 'info@lionnnlabs.com';
+const TO = 'support@lionnnlabs.com';
 const ENDPOINT = `https://formsubmit.co/ajax/${TO}`;
 
 const INK = '#14182B';
