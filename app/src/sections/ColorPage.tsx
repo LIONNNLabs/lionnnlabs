@@ -390,7 +390,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
               <p className="font-chromatic uppercase text-5xl xl:text-[3.6rem] leading-none">Chromatic</p>
               <p className="font-raleway font-light uppercase text-xl xl:text-[1.6rem] mt-2">Powergrade</p>
             </div>
-            <p className="font-chromatic text-6xl xl:text-[4.4rem] leading-none">$&nbsp;{powergrade.price.toFixed(0)}</p>
+            <p className="font-chromatic text-6xl xl:text-[4.4rem] leading-none">${powergrade.price.toFixed(0)}</p>
             <button
               onClick={handleBuyNow}
               className="font-raleway font-bold bg-black text-white text-2xl xl:text-[2.3rem] px-8 xl:px-10 py-4 xl:py-6 rounded-[1.75rem] hover:bg-[#F6C74D] hover:text-black transition-colors leading-none"
