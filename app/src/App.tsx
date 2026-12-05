@@ -1,5 +1,5 @@
 import { LanguageProvider } from '@/context/LanguageContext';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CartProvider, useCart } from '@/context/CartContext';
 import { Footer } from '@/components/Footer';
 import { CartSidebar } from '@/components/CartSidebar';
@@ -18,18 +18,42 @@ import './App.css';
 
 type Page = 'home' | 'sfx' | 'color' | 'checkout' | 'terms' | 'contact' | 'reel';
 
-// Enlace directo a una sección: lionnnlabs.com/?go=reel
+// Cada sección tiene su propio enlace: lionnnlabs.com/chromatic, /reel, /contact...
+const PATHS: Record<Page, string> = {
+  home: '/', color: '/chromatic', sfx: '/sound-fx', reel: '/reel',
+  contact: '/contact', terms: '/terms', checkout: '/checkout',
+};
+const pageFromPath = (path: string): Page => {
+  const clean = path.replace(/\/+$/, '').toLowerCase() || '/';
+  const hit = (Object.keys(PATHS) as Page[]).find((k) => PATHS[k] === clean);
+  if (hit) return hit;
+  if (clean === '/powergrade') return 'color';
+  if (clean === '/contacto') return 'contact';
+  return 'home';
+};
+// Compatibilidad con enlaces viejos tipo /?go=reel
 const GO = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('go') : null;
-const START: Page = GO === 'reel' || GO === 'contact' || GO === 'terms' || GO === 'color' ? GO : 'home';
+const START: Page = typeof window === 'undefined' ? 'home'
+  : GO && GO in PATHS ? (GO as Page) : pageFromPath(window.location.pathname);
 
 function AppContent() {
   const [currentPage, setCurrentPage] = useState<Page>(START);
   const { setIsCartOpen } = useCart();
 
+  // Botón atrás/adelante del navegador
+  useEffect(() => {
+    if (GO) window.history.replaceState({ page: START }, '', PATHS[START]);
+    const onPop = () => { setCurrentPage(pageFromPath(window.location.pathname)); window.scrollTo({ top: 0 }); };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
   const handleNavigate = (target: string) => {
     // Acepta 'pagina' o 'pagina#seccion' (ej. 'terms#refunds')
     const [page, anchor] = target.split('#');
     setCurrentPage(page as Page);
+    const url = (PATHS[page as Page] ?? '/') + window.location.search.replace(/[?&]go=[^&]*/, '').replace(/^&/, '?') + (anchor ? `#${anchor}` : '');
+    if (url !== window.location.pathname + window.location.search + window.location.hash) window.history.pushState({ page }, '', url);
     if (anchor) {
       setTimeout(() => {
         const el = document.getElementById(anchor);
