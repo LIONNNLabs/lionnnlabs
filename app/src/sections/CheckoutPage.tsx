@@ -1,4 +1,5 @@
 import { useLang, LanguageToggle } from '@/context/LanguageContext';
+import { BackButton } from '@/components/BackButton';
 import { useState } from 'react';
 import { Lock, HelpCircle } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
@@ -36,6 +37,7 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
       <div className="max-w-6xl mx-auto px-4">
         {/* Logo */}
         <div className="relative flex justify-center mb-8">
+          <BackButton onClick={() => onNavigate('home')} className="absolute left-0 top-1" />
           <LanguageToggle dark className="absolute right-0 top-1" />
           <button onClick={() => onNavigate('home')} className="flex flex-col items-center">
             <img

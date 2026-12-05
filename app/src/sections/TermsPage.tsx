@@ -1,4 +1,5 @@
 import { useLang, LanguageToggle } from '@/context/LanguageContext';
+import { BackButton } from '@/components/BackButton';
 
 interface TermsPageProps {
   onNavigate: (page: string) => void;
@@ -123,7 +124,10 @@ export function TermsPage({ onNavigate }: TermsPageProps) {
         <button onClick={() => onNavigate('home')} className="min-w-0 min-h-0" aria-label="LionnnLabs home">
           <img src="/logo.png" alt="LIONNN LABS" className="h-6 md:h-7 w-auto brightness-0" />
         </button>
-        <LanguageToggle dark />
+        <div className="flex items-center gap-5 text-[11px] font-medium tracking-[0.2em] uppercase">
+          <LanguageToggle dark />
+          <BackButton onClick={() => onNavigate('home')} />
+        </div>
       </header>
 
       <main className="px-5 md:px-11 pt-10 md:pt-16 pb-24 max-w-[60rem] mx-auto">

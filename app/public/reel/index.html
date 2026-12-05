@@ -15,6 +15,8 @@
   header img { height:26px; filter:brightness(0) invert(.94); }
   header a { color:var(--bone); text-decoration:none; font-size:11px; letter-spacing:.2em; text-transform:uppercase; }
   header a:hover { opacity:.6; }
+  header nav { display:flex; gap:24px; align-items:center; }
+  header a.back { font-weight:700; }
   main { width:min(1200px, 100% - 32px); margin:4vh auto 8vh; }
   h1 { font-family:'Outfit','Avenir Next',sans-serif; font-weight:700; font-size:clamp(2.4rem,6vw,5rem); letter-spacing:-.02em; line-height:1; margin:0 0 .5em; }
   .player { position:relative; width:100%; aspect-ratio:16/9; background:#111; overflow:hidden; }
@@ -26,7 +28,10 @@
 <body>
 <header>
   <a href="/"><img src="/logo.png" alt="LIONNN LABS"></a>
-  <a href="mailto:info@lionnnlabs.com" id="contact">Contact</a>
+  <nav>
+    <a href="mailto:info@lionnnlabs.com" id="contact">Contact</a>
+    <a href="/" class="back" id="back">&larr; Back</a>
+  </nav>
 </header>
 <main>
   <h1>Reel Director</h1>
@@ -43,6 +48,7 @@
     document.documentElement.lang = 'es';
     document.getElementById('contact').textContent = 'Contacto';
     document.getElementById('soon').textContent = 'Reel próximamente';
+    document.getElementById('back').innerHTML = '&larr; Volver';
   }
   if (REEL_VIMEO_ID) {
     document.getElementById('player').innerHTML =

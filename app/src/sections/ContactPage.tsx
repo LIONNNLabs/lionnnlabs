@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useLang, LanguageToggle } from '@/context/LanguageContext';
+import { BackButton } from '@/components/BackButton';
 
 interface ContactPageProps {
   onNavigate: (page: string) => void;
@@ -70,9 +71,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
         </button>
         <div className="flex items-center gap-5 text-[11px] font-medium tracking-[0.2em] uppercase">
           <LanguageToggle dark />
-          <button onClick={() => onNavigate('home')} className="min-w-0 min-h-0 hover:opacity-60 transition-opacity uppercase tracking-[0.2em]">
-            ← {tr('Back', 'Volver')}
-          </button>
+          <BackButton onClick={() => onNavigate('home')} />
         </div>
       </header>
 
