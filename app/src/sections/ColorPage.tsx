@@ -322,7 +322,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
             </div>
             <div className="overflow-x-auto -mx-5 px-5 lg:mx-0 lg:px-0 mt-10 md:mt-12">
               <svg
-                viewBox="0 0 1200 400"
+                viewBox="0 0 1200 450"
                 role="img"
                 aria-label="Chromatic Powergrade node tree"
                 className="w-full min-w-[40rem] lg:min-w-0 h-auto font-raleway fill-[#111]"
@@ -355,7 +355,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
               </p>
             </div>
             <svg
-              viewBox="0 0 900 370"
+              viewBox="0 0 900 520"
               role="img"
               aria-label="Film Print LUTs nodes"
               className="w-full max-w-[56rem] mx-auto block h-auto mt-10 md:mt-12 font-raleway fill-[#111]"
