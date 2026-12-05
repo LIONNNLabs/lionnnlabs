@@ -8,9 +8,10 @@ import { SFXPage } from '@/sections/SFXPage';
 import { ColorPage } from '@/sections/ColorPage';
 import { CheckoutPage } from '@/sections/CheckoutPage';
 import { TermsPage } from '@/sections/TermsPage';
+import { ContactPage } from '@/sections/ContactPage';
 import './App.css';
 
-type Page = 'home' | 'sfx' | 'color' | 'checkout' | 'terms';
+type Page = 'home' | 'sfx' | 'color' | 'checkout' | 'terms' | 'contact';
 
 function AppContent() {
   const [currentPage, setCurrentPage] = useState<Page>('home');
@@ -40,6 +41,8 @@ function AppContent() {
         return <ColorPage onNavigate={handleNavigate} />;
       case 'checkout':
         return <CheckoutPage onNavigate={handleNavigate} />;
+      case 'contact':
+        return <ContactPage onNavigate={handleNavigate} />;
       case 'terms':
         return <TermsPage onNavigate={handleNavigate} />;
       default:
@@ -55,7 +58,7 @@ function AppContent() {
       </main>
 
       {/* Footer - Only show on non-checkout pages */}
-      {currentPage !== 'checkout' && <Footer fixed={currentPage === 'home'} onNavigate={handleNavigate} />}
+      {currentPage !== 'checkout' && currentPage !== 'contact' && <Footer fixed={currentPage === 'home'} onNavigate={handleNavigate} />}
 
       {/* Cart Sidebar */}
       <CartSidebar onCheckout={() => { setIsCartOpen(false); handleNavigate('checkout'); }} />
