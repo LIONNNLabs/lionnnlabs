@@ -5,7 +5,7 @@ interface TermsPageProps {
 }
 
 const UPDATED = { en: 'December 5, 2026', es: '5 de diciembre de 2026' };
-const EMAIL = 'lionnnlabs@gmail.com';
+const EMAIL = 'info@lionnnlabs.com';
 
 type Section = { id: string; en: string; es: string; body: { en: string; es: string }[] };
 

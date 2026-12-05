@@ -38,7 +38,7 @@ const ITEMS: Item[] = [
     placeholder: 'radial-gradient(110% 80% at 65% 35%,#55524f,#1f1e1d 55%,#080808)' },
   { key: 'reel', label: 'Reel Director', href: '/reel/', newTab: true, img: '',
     placeholder: 'linear-gradient(160deg,#403e3c,#161515 60%,#080808)' },
-  { key: 'contact', label: 'Contact', labelEs: 'Contacto', href: 'mailto:lionnnlabs@gmail.com', img: '',
+  { key: 'contact', label: 'Contact', labelEs: 'Contacto', href: 'mailto:info@lionnnlabs.com', img: '',
     placeholder: 'radial-gradient(90% 120% at 60% 80%,#4d4b48,#1c1b1a 55%,#080808)' },
 ];
 

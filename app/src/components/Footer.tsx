@@ -57,10 +57,10 @@ export function Footer({ fixed = false, onNavigate }: FooterProps) {
   <span>INSTAGRAM</span>
 </a>
             <span className="text-[#14182B]/40">•</span>
-            <button className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+            <a href="mailto:info@lionnnlabs.com" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
               <Mail className="w-3 h-3" />
               <span>MAIL</span>
-            </button>
+            </a>
           </div>
         </div>
       </div>
