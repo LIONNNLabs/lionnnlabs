@@ -9,6 +9,10 @@ import { ColorPage } from '@/sections/ColorPage';
 import { CheckoutPage } from '@/sections/CheckoutPage';
 import { TermsPage } from '@/sections/TermsPage';
 import { ContactPage } from '@/sections/ContactPage';
+import { HomeIndex } from '@/sections/HomeIndex';
+
+// Prueba de la home nueva: lionnnlabs.com/?v2
+const HOME_V2 = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('v2');
 import './App.css';
 
 type Page = 'home' | 'sfx' | 'color' | 'checkout' | 'terms' | 'contact';
@@ -34,7 +38,7 @@ function AppContent() {
   const renderPage = () => {
     switch (currentPage) {
       case 'home':
-        return <HeroSection onNavigate={handleNavigate} />;
+        return HOME_V2 ? <HomeIndex onNavigate={handleNavigate} /> : <HeroSection onNavigate={handleNavigate} />;
       case 'sfx':
         return <SFXPage onNavigate={handleNavigate} />;
       case 'color':
@@ -58,7 +62,7 @@ function AppContent() {
       </main>
 
       {/* Footer - Only show on non-checkout pages */}
-      {currentPage !== 'checkout' && currentPage !== 'contact' && <Footer fixed={currentPage === 'home'} onNavigate={handleNavigate} />}
+      {currentPage !== 'checkout' && currentPage !== 'contact' && !(HOME_V2 && currentPage === 'home') && <Footer fixed={currentPage === 'home'} onNavigate={handleNavigate} />}
 
       {/* Cart Sidebar */}
       <CartSidebar onCheckout={() => { setIsCartOpen(false); handleNavigate('checkout'); }} />
