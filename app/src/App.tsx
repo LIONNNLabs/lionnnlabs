@@ -2,6 +2,7 @@ import { LanguageProvider } from '@/context/LanguageContext';
 import { useState } from 'react';
 import { CartProvider, useCart } from '@/context/CartContext';
 import { Footer } from '@/components/Footer';
+import { CloseToMenu } from '@/components/CloseToMenu';
 import { CartSidebar } from '@/components/CartSidebar';
 import { HeroSection } from '@/sections/HeroSection';
 import { SFXPage } from '@/sections/SFXPage';
@@ -60,6 +61,9 @@ function AppContent() {
       <main className={currentPage === 'home' ? '' : 'pt-0'}>
         {renderPage()}
       </main>
+
+      {/* X para volver al menú en todas las secciones */}
+      {currentPage !== 'home' && <CloseToMenu onClose={() => handleNavigate('home')} />}
 
       {/* Footer - Only show on non-checkout pages */}
       {currentPage !== 'checkout' && currentPage !== 'contact' && !(HOME_V2 && currentPage === 'home') && <Footer fixed={currentPage === 'home'} onNavigate={handleNavigate} />}
