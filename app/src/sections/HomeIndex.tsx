@@ -81,7 +81,7 @@ export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }
         className="relative h-full w-full rounded-[18px] md:rounded-[28px] overflow-hidden flex"
         style={{ background: BG_PHOTO ? `${PANEL} url(${BG_PHOTO}) center / cover no-repeat` : PANEL, color: INK }}
       >
-        <div className="panel-grain" aria-hidden="true" />
+        <div className={`panel-grain ${BG_PHOTO ? 'panel-grain-photo' : ''}`} aria-hidden="true" />
         {/* Riel izquierdo */}
         <aside className="relative z-[1] hidden md:flex flex-col items-center justify-between w-32 shrink-0 py-9">
           <span
