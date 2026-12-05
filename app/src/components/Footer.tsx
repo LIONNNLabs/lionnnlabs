@@ -23,8 +23,8 @@ export function Footer({ fixed = false, onNavigate }: FooterProps) {
           <div>
             <p className="font-medium uppercase mb-6">Legal</p>
             <div className="space-y-3">
-              <button className={linkClass}>{tr('Terms & Conditions', 'Términos y condiciones')}</button>
-              <button className={linkClass}>{tr('Refund Policy', 'Política de reembolso')}</button>
+              <button onClick={() => onNavigate?.('terms')} className={linkClass}>{tr('Terms & Conditions', 'Términos y condiciones')}</button>
+              <button onClick={() => onNavigate?.('terms#refunds')} className={linkClass}>{tr('Refund Policy', 'Política de reembolso')}</button>
             </div>
           </div>
         </div>
@@ -40,7 +40,7 @@ export function Footer({ fixed = false, onNavigate }: FooterProps) {
           <div className="flex items-center gap-2 text-[#14182B] text-[11px] sm:text-xs font-medium whitespace-nowrap">
             <span>© LionnnLabs 2026</span>
             <span className="text-[#14182B]/40">•</span>
-            <button className="hover:underline">{tr('TERMS AND CONDITIONS', 'TÉRMINOS Y CONDICIONES')}</button>
+            <button onClick={() => onNavigate?.('terms')} className="hover:underline">{tr('TERMS AND CONDITIONS', 'TÉRMINOS Y CONDICIONES')}</button>
           </div>
         </div>
 

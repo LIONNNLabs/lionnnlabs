@@ -7,17 +7,27 @@ import { HeroSection } from '@/sections/HeroSection';
 import { SFXPage } from '@/sections/SFXPage';
 import { ColorPage } from '@/sections/ColorPage';
 import { CheckoutPage } from '@/sections/CheckoutPage';
+import { TermsPage } from '@/sections/TermsPage';
 import './App.css';
 
-type Page = 'home' | 'sfx' | 'color' | 'checkout';
+type Page = 'home' | 'sfx' | 'color' | 'checkout' | 'terms';
 
 function AppContent() {
   const [currentPage, setCurrentPage] = useState<Page>('home');
   const { setIsCartOpen } = useCart();
 
-  const handleNavigate = (page: string) => {
+  const handleNavigate = (target: string) => {
+    // Acepta 'pagina' o 'pagina#seccion' (ej. 'terms#refunds')
+    const [page, anchor] = target.split('#');
     setCurrentPage(page as Page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (anchor) {
+      setTimeout(() => {
+        const el = document.getElementById(anchor);
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 16, behavior: 'smooth' });
+      }, 50);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const renderPage = () => {
@@ -30,6 +40,8 @@ function AppContent() {
         return <ColorPage onNavigate={handleNavigate} />;
       case 'checkout':
         return <CheckoutPage onNavigate={handleNavigate} />;
+      case 'terms':
+        return <TermsPage onNavigate={handleNavigate} />;
       default:
         return <HeroSection onNavigate={handleNavigate} />;
     }

@@ -224,9 +224,9 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
 
               {/* Footer Links */}
               <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-lion-red">
-                <button type="button" className="hover:underline">{tr('Refund policy', 'Política de reembolso')}</button>
+                <button type="button" onClick={() => onNavigate('terms#refunds')} className="hover:underline">{tr('Refund policy', 'Política de reembolso')}</button>
                 <button type="button" className="hover:underline">{tr('Shipping', 'Envío')}</button>
-                <button type="button" className="hover:underline">{tr('Terms of service', 'Términos del servicio')}</button>
+                <button type="button" onClick={() => onNavigate('terms')} className="hover:underline">{tr('Terms of service', 'Términos del servicio')}</button>
                 <button type="button" className="hover:underline">{tr('Cancellations', 'Cancelaciones')}</button>
               </div>
             </form>
