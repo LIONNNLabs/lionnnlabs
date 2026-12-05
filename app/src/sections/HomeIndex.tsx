@@ -138,11 +138,12 @@ export function HomeIndex({ onNavigate }: { onNavigate: (page: string) => void }
                       <span
                         data-label
                         style={{
-                          textDecorationLine: 'underline',
-                          textDecorationThickness: '0.045em',
-                          textUnderlineOffset: '0.09em',
-                          textDecorationColor: hot ? RED : 'transparent',
-                          transition: 'text-decoration-color .3s ease',
+                          // Subrayado que se dibuja de izquierda a derecha (y se borra al salir)
+                          backgroundImage: `linear-gradient(${RED}, ${RED})`,
+                          backgroundRepeat: 'no-repeat',
+                          backgroundPosition: '0 100%',
+                          backgroundSize: `${hot ? 100 : 0}% 0.045em`,
+                          transition: hot ? 'background-size .55s cubic-bezier(.65,0,.35,1)' : 'background-size .3s ease',
                         }}
                       >{it.labelEs ? tr(it.label, it.labelEs) : it.label}</span>
                       <span className="tracking-normal normal-case flex">
