@@ -178,7 +178,7 @@ export const beforeAfterImages: BeforeAfterImage[] = [
   { id: '1', before: '/images/before-after/sombrero-before.webp', after: '/images/before-after/sombrero-after.webp', alt: 'Portrait' },
   { id: '2', before: '/images/before-after/laptop-before.webp', after: '/images/before-after/laptop-after.webp', alt: 'Home office' },
   { id: '3', before: '/images/before-after/leon-before.webp', after: '/images/before-after/leon-after.webp', alt: 'Lion' },
-  { id: '4', after: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?w=1400&q=80', alt: 'Camera' },
+  { id: '4', before: '/images/before-after/iglesia-before.webp', after: '/images/before-after/iglesia-after.webp', alt: 'City at night' },
 ];
 
 // Reseñas REALES de la página de Chromatic.
