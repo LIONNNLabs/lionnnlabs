@@ -177,7 +177,7 @@ export const colorFAQs: FAQ[] = [
 export const beforeAfterImages: BeforeAfterImage[] = [
   { id: '1', before: '/images/before-after/sombrero-before.webp', after: '/images/before-after/sombrero-after.webp', alt: 'Portrait' },
   { id: '2', before: '/images/before-after/laptop-before.webp', after: '/images/before-after/laptop-after.webp', alt: 'Home office' },
-  { id: '3', after: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1400&q=80', alt: 'Flower' },
+  { id: '3', before: '/images/before-after/leon-before.webp', after: '/images/before-after/leon-after.webp', alt: 'Lion' },
   { id: '4', after: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?w=1400&q=80', alt: 'Camera' },
 ];
 
