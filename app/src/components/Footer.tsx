@@ -16,8 +16,10 @@ export function Footer({ fixed = false, onNavigate }: FooterProps) {
           <div>
             <p className="font-medium uppercase mb-6">{tr('Shop', 'Tienda')}</p>
             <div className="space-y-3">
-              <button onClick={() => onNavigate?.('color')} className={linkClass}>{tr('Signature Luts', 'Signature Luts')}</button>
-              <button onClick={() => onNavigate?.('home')} className={linkClass}>{tr('Other Products', 'Otros productos')}</button>
+              <button onClick={() => onNavigate?.('color')} className={linkClass}>Chromatic Powergrade</button>
+              <button onClick={() => onNavigate?.('sfx')} className={linkClass}>
+                Sound FX <span className="text-white/45 text-xs uppercase tracking-[0.1em] ml-1">{tr('Soon', 'Pronto')}</span>
+              </button>
             </div>
           </div>
           <div>
