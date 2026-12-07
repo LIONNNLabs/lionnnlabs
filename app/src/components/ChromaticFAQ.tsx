@@ -50,8 +50,8 @@ const FAQ: QA[] = [
   {
     q: ['What will I receive with my purchase?', '¿Qué recibo con mi compra?'],
     a: [
-      'The Chromatic Powergrade (.drx + .dpx), camera presets, 4 Film Print LUTs (Kodak 2383, Fuji 3513DI, Kodak 250D and Agfa Scala B&W), a tutorial video and an installation guide in PDF.',
-      'El Powergrade Chromatic (.drx + .dpx), los presets de cámara, 4 Film Print LUTs (Kodak 2383, Fuji 3513DI, Kodak 250D y Agfa Scala B/N), un video tutorial y una guía de instalación en PDF.',
+      'The Chromatic Powergrade (.drx + .dpx), camera presets, 5 Print LUTs (P01 W, P01, P02 W, N01 and M01), a tutorial video and an installation guide in PDF.',
+      'El Powergrade Chromatic (.drx + .dpx), los presets de cámara, 5 Print LUTs (P01 W, P01, P02 W, N01 y M01), un video tutorial y una guía de instalación en PDF.',
     ],
   },
   {

@@ -59,8 +59,8 @@ export const products: Product[] = [
     category: 'color',
     image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&q=80',
     features: ['DaVinci Resolve Studio node tree', 'Full customization', 'Professional workflow'],
-    includesEs: ['Chromatic PowerGrade (.drx + .dpx)', 'Presets de cámara (Sony, Canon, Panasonic, Fujifilm, DJI, Blackmagic, iPhone, Rec.709)', '4 LUTs de emulación de película (Kodak 2383, Fuji 3513DI, Kodak 250D, Agfa Scala B&N)', 'Video tutorial', 'Guía de instalación (PDF)'],
-    includes: ['Chromatic PowerGrade (.drx + .dpx)', 'Camera Presets (Sony, Canon, Panasonic, Fujifilm, DJI, Blackmagic, iPhone, Rec.709)', '4 Film Print LUTs (Kodak 2383, Fuji 3513DI, Kodak 250D, Agfa Scala B&W)', 'Tutorial Video', 'Installation Guide (PDF)']
+    includesEs: ['Chromatic PowerGrade (.drx + .dpx)', 'Presets de cámara (Sony, Canon, Panasonic, Fujifilm, DJI, Blackmagic, iPhone, Rec.709)', '5 Print LUTs (P01 W, P01, P02 W, N01, M01)', 'Video tutorial', 'Guía de instalación (PDF)'],
+    includes: ['Chromatic PowerGrade (.drx + .dpx)', 'Camera Presets (Sony, Canon, Panasonic, Fujifilm, DJI, Blackmagic, iPhone, Rec.709)', '5 Print LUTs (P01 W, P01, P02 W, N01, M01)', 'Tutorial Video', 'Installation Guide (PDF)']
   },
   {
     id: 'scribble-pack',

@@ -348,20 +348,19 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
           <div>
             <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] items-center gap-6 sm:gap-10">
               <h2 className="font-raleway text-[1.6rem] lg:text-[1.3rem] leading-none text-center">
-                <span className="font-bold">Film</span>
-                <span className="font-light">Print</span> <span className="font-bold">LUTs</span>
+                <span className="font-bold">Print</span> <span className="font-light">LUTs</span>
               </h2>
               <p className="font-raleway font-light text-sm lg:text-[0.72rem] leading-snug text-center sm:text-justify sm:max-w-[15rem] sm:ml-auto">
                 {tr(
-                  'Four film emulation LUTs to finish your grade. Switch between classic Kodak and Fuji print stocks, a natural daylight negative, or a black & white slide film, all inside the same Powergrade.',
-                  'Cuatro LUTs de emulación de película para terminar tu corrección. Elige entre las clásicas copias de Kodak y Fuji, un negativo de luz día natural o una diapositiva en blanco y negro, todo dentro del mismo Powergrade.'
+                  'Five print LUTs to finish your grade, placed in parallel at the end of the tree. Turn on the one you want and switch between them to find the final look of each project, all inside the same Powergrade.',
+                  'Cinco print LUTs para terminar tu corrección, en paralelo al final del árbol. Activa el que quieras y cambia entre ellos para encontrar el look final de cada proyecto, todo dentro del mismo Powergrade.'
                 )}
               </p>
             </div>
             <svg
-              viewBox="0 0 900 520"
+              viewBox="0 0 900 640"
               role="img"
-              aria-label="Film Print LUTs nodes"
+              aria-label="Print LUTs nodes"
               className="w-full max-w-[56rem] mx-auto block h-auto mt-10 md:mt-12 font-raleway fill-[#111]"
               dangerouslySetInnerHTML={{ __html: FILMPRINT_LUTS_SVG }}
             />

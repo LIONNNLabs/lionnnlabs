@@ -79,6 +79,8 @@ html {
 
 .font-raleway {
   font-family: 'Raleway', sans-serif;
+  /* Números alineados (Raleway por defecto usa números antiguos: 'Po1' en vez de 'P01') */
+  font-variant-numeric: lining-nums;
 }
 
 /* Sketchy font style for headings */
