@@ -31,6 +31,21 @@ function auraEllipses(w: number, h: number) {
   ] as { cx: number; cy: number; rx: number; ry: number; stops: [number, string, number][] }[];
 }
 
+/** Fundido a negro: oscurece, cambia de página y vuelve a aclarar. */
+function dipToBlack(swap: () => void) {
+  const v = document.createElement('div');
+  Object.assign(v.style, { position: 'fixed', inset: '0', zIndex: '9999', background: '#0B0B0B', opacity: '0', transition: 'opacity 220ms ease-in', pointerEvents: 'none' });
+  document.body.appendChild(v);
+  requestAnimationFrame(() => requestAnimationFrame(() => { v.style.opacity = '1'; }));
+  setTimeout(() => {
+    swap();
+    window.scrollTo(0, 0);
+    v.style.transition = 'opacity 380ms ease-out';
+    requestAnimationFrame(() => requestAnimationFrame(() => { v.style.opacity = '0'; }));
+    setTimeout(() => v.remove(), 450);
+  }, 240);
+}
+
 const easeInOut = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
 
 /** Fondo plano con marco: un color exterior y un panel redondeado adentro. */
@@ -40,6 +55,11 @@ export function portalThroughWord(wordEl: HTMLElement, swap: () => void, duratio
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const textNode = Array.from(wordEl.childNodes).find((n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim());
   if (reduce || !textNode) { swap(); return; }
+
+  // En celular/tablet el efecto de la palabra no se ve bien: usamos un
+  // "fundido a negro" corto (como un corte de cine) y listo.
+  const touch = window.matchMedia('(hover: none), (pointer: coarse)').matches || window.innerWidth <= 768;
+  if (touch) { dipToBlack(swap); return; }
 
   const w = window.innerWidth;
   const h = window.innerHeight;
