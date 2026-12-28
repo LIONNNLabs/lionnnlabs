@@ -182,6 +182,25 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
   const powergrade = products.find(p => p.id === 'color-powergrade')!;
   const [playTutorial, setPlayTutorial] = useState(false);
   const [tutorialSoon, setTutorialSoon] = useState(false);
+  // El video de portada aparece (fundido) solo cuando ya se está reproduciendo,
+  // así no se ven los tirones del inicio de carga.
+  const heroRef = useRef<HTMLIFrameElement>(null);
+  const [heroPlaying, setHeroPlaying] = useState(false);
+  useEffect(() => {
+    const onMsg = (e: MessageEvent) => {
+      if (e.source !== heroRef.current?.contentWindow || !/^https:\/\/player\.vimeo\.com$/.test(e.origin)) return;
+      let d: { event?: string; data?: { seconds?: number } } = {};
+      try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+      if (d.event === 'ready') {
+        const post = (value: string) => heroRef.current?.contentWindow?.postMessage(JSON.stringify({ method: 'addEventListener', value }), '*');
+        post('playProgress');
+      }
+      if (d.event === 'playProgress' && (d.data?.seconds ?? 0) > 0.25) setHeroPlaying(true);
+    };
+    window.addEventListener('message', onMsg);
+    const fallback = window.setTimeout(() => setHeroPlaying(true), 8000);
+    return () => { window.removeEventListener('message', onMsg); window.clearTimeout(fallback); };
+  }, []);
 
   const handleBuyNow = () => {
     buyNow(powergrade);
@@ -191,7 +210,8 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
     <>
       <div className="relative w-full h-screen overflow-hidden bg-black">
         <iframe
-          src={`https://player.vimeo.com/video/${VIMEO_VIDEO_ID}?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&controls=0&playsinline=1&portrait=0`}
+          ref={heroRef}
+          src={`https://player.vimeo.com/video/${VIMEO_VIDEO_ID}?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&controls=0&playsinline=1&portrait=0&dnt=1&quality=720p`}
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
           style={{
             width: '177.78vh',
@@ -200,6 +220,8 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
             minHeight: '56.25vw',
             pointerEvents: 'none',
             border: 'none',
+            opacity: heroPlaying ? 1 : 0,
+            transition: 'opacity 1.2s ease',
           }}
           allow="autoplay; fullscreen; picture-in-picture"
           title="Background Video"
