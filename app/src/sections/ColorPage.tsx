@@ -171,7 +171,7 @@ interface ColorPageProps {
   onNavigate?: (page: string) => void;
 }
 
-const VIMEO_VIDEO_ID = '718346512';
+const VIMEO_VIDEO_ID = '1258404104';
 // Vimeo ID of the "How to use" tutorial. Leave empty until the video is ready.
 const TUTORIAL_VIMEO_ID = '';
 
