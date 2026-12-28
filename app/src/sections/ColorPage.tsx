@@ -172,6 +172,9 @@ interface ColorPageProps {
 }
 
 const VIMEO_VIDEO_ID = '1258404104';
+// Imagen fija que se ve mientras carga el video de portada (idealmente su primer frame).
+// Para usar un frame propio: ponlo en app/public/images/chromatic-portada.jpg y cambia esta línea a '/images/chromatic-portada.jpg'.
+const HERO_POSTER = 'https://i.vimeocdn.com/video/2242497578-14e478760789f7ee4f764d365656a32bc562c78be110507eb7320bfcc6dea0eb-d_1920x1080?region=us';
 // Vimeo ID of the "How to use" tutorial. Leave empty until the video is ready.
 const TUTORIAL_VIMEO_ID = '';
 
@@ -209,6 +212,11 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
   return (
     <>
       <div className="relative w-full h-screen overflow-hidden bg-black">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${HERO_POSTER})` }}
+        />
         <iframe
           ref={heroRef}
           src={`https://player.vimeo.com/video/${VIMEO_VIDEO_ID}?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&controls=0&playsinline=1&portrait=0&dnt=1&quality=720p`}
@@ -221,7 +229,7 @@ export function ColorPage({ onNavigate }: ColorPageProps) {
             pointerEvents: 'none',
             border: 'none',
             opacity: heroPlaying ? 1 : 0,
-            transition: 'opacity 1.2s ease',
+            transition: 'opacity 0.6s ease',
           }}
           allow="autoplay; fullscreen; picture-in-picture"
           title="Background Video"
