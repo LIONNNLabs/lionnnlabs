@@ -175,10 +175,10 @@ export const colorFAQs: FAQ[] = [
 // Before/after frames for the Powergrade page.
 // "after" = graded frame. "before" = the same frame in LOG (optional: without it, a flat log-style preview is generated).
 export const beforeAfterImages: BeforeAfterImage[] = [
-  { id: '1', before: '/images/before-after/sombrero-before.webp', after: '/images/before-after/sombrero-after.webp', alt: 'Portrait' },
-  { id: '2', before: '/images/before-after/laptop-before.webp', after: '/images/before-after/laptop-after.webp', alt: 'Home office' },
-  { id: '3', before: '/images/before-after/leon-before.webp', after: '/images/before-after/leon-after.webp', alt: 'Lion' },
-  { id: '4', before: '/images/before-after/templo-before.webp', after: '/images/before-after/templo-after.webp', alt: 'Temple' },
+  { id: '1', before: '/images/before-after/laptop-before.webp', after: '/images/before-after/laptop-after.webp', alt: 'Home office' },
+  { id: '2', before: '/images/before-after/leon-before.webp', after: '/images/before-after/leon-after.webp', alt: 'Lion' },
+  { id: '3', before: '/images/before-after/templo-before.webp', after: '/images/before-after/templo-after.webp', alt: 'Temple' },
+  { id: '4', before: '/images/before-after/playa-before.webp', after: '/images/before-after/playa-after.webp', alt: 'Beach' },
 ];
 
 // Reseñas REALES de la página de Chromatic.
